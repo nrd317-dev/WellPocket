@@ -81,7 +81,7 @@
         </div>
       </header>
       <div id="record-menu" class="record-menu" role="group" aria-label="Patient actions" hidden>
-        <button id="open-pocketcard" class="record-menu-item" type="button">PocketCard</button>
+        <button id="open-pocketcard" class="record-menu-item" type="button"><span id="open-pocketcard-label">PocketCard</span></button>
         <button id="print-record" class="record-menu-item" type="button">Print</button>
         <a href="./" id="sign-out" class="record-menu-item">Sign out</a>
       </div>
@@ -205,12 +205,20 @@
 
       <div id="pocketcard-list-view">
         <div class="pocketcard-list-heading">
-          <h2>Your PocketCards</h2>
+          <h2 id="pocketcard-list-heading" tabindex="-1">Your PocketCards</h2>
           <button id="pocketcard-create" class="btn-health" type="button">Create a PocketCard</button>
         </div>
         <p id="pocketcard-status" class="status" role="status" aria-live="polite"></p>
         <div id="pocketcard-list" class="pocketcard-list"></div>
       </div>
+
+      <section id="pocketcard-view" class="pocketcard-view" hidden aria-labelledby="pocketcard-view-heading">
+        <div class="pocketcard-view-header">
+          <h2 id="pocketcard-view-heading" tabindex="-1"></h2>
+          <button id="pocketcard-back-to-list" class="btn-health" type="button">Back to PocketCards</button>
+        </div>
+        <div id="pocketcard-view-items" class="pocketcard-view-items"></div>
+      </section>
 
       <section id="pocketcard-editor" class="pocketcard-editor" hidden aria-labelledby="pocketcard-editor-heading">
         <h2 id="pocketcard-editor-heading" tabindex="-1">Create a PocketCard</h2>
