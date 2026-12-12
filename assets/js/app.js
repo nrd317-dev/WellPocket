@@ -536,6 +536,7 @@ function openPocketCardScreen(message) {
   document.getElementById("pocketcard-editor").hidden = true;
   renderPocketCardList(message);
   pocketCardScreen.scrollIntoView();
+  document.getElementById("pocketcard-heading").focus();
 }
 
 function returnToPatientRecord() {
@@ -641,6 +642,7 @@ function startPocketCardSelection() {
   updateSectionToggleLabel();
   refreshRecordCardLists();
   document.getElementById("pocketcard-selection-toolbar").scrollIntoView();
+  document.getElementById("pocketcard-selection-title").focus();
 }
 
 function cancelPocketCardSelection() {
@@ -655,6 +657,7 @@ function cancelPocketCardSelection() {
   document.getElementById("pocketcard-list-view").hidden = true;
   document.getElementById("pocketcard-editor").hidden = false;
   pocketCardScreen.scrollIntoView();
+  document.getElementById("pocketcard-editor-heading").focus();
 }
 
 function savePocketCardSelections() {
@@ -685,6 +688,7 @@ function savePocketCardSelections() {
   document.getElementById("pocketcard-editor").hidden = true;
   renderPocketCardList('Saved "' + pocketCardDraftName + '".');
   pocketCardScreen.scrollIntoView();
+  document.getElementById("pocketcard-heading").focus();
 }
 
 document.getElementById("pocketcard-create").addEventListener("click", function () {
