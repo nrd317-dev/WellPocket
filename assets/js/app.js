@@ -27,7 +27,8 @@ function setRecordMenuOpen(isOpen) {
   recordMenuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
 }
 
-recordMenuToggle.addEventListener("click", function () {
+recordMenuToggle.addEventListener("click", function (event) {
+  event.stopPropagation();
   setRecordMenuOpen(recordMenu.hidden);
 });
 
