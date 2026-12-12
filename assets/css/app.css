@@ -856,3 +856,56 @@ dd {
     break-inside: avoid;
   }
 }
+
+
+/* Keep the signed-in menu control visible at the right edge of the logo row */
+.record-brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  white-space: nowrap;
+}
+
+.record-header-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.record-menu-toggle {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  gap: 0.5rem;
+  width: auto;
+  min-width: 5.25rem;
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.record-menu-toggle svg {
+  flex: 0 0 1.35rem;
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+@media (max-width: 34rem) {
+  .record-header {
+    padding: 0.75rem;
+  }
+
+  .record-header .brand-well,
+  .record-header .brand-pocket {
+    font-size: clamp(1.4rem, 6vw, 1.75rem);
+  }
+
+  .record-menu-toggle {
+    min-width: 4.75rem;
+    padding: 0.45rem 0.6rem;
+  }
+}
