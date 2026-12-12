@@ -81,6 +81,7 @@
         </div>
       </header>
       <div id="record-menu" class="record-menu" role="group" aria-label="Patient actions" hidden>
+        <button id="open-pocketcard" class="record-menu-item" type="button">PocketCard</button>
         <button id="print-record" class="record-menu-item" type="button">Print</button>
         <a href="./" id="sign-out" class="record-menu-item">Sign out</a>
       </div>
@@ -117,6 +118,18 @@
           <span id="zoom-level" aria-live="polite">100%</span>
           <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
           <button id="zoom-reset" type="button">Reset zoom</button>
+        </div>
+      </div>
+
+      <div id="pocketcard-selection-toolbar" class="pocketcard-selection-toolbar" hidden role="region" aria-labelledby="pocketcard-selection-title">
+        <div>
+          <h2 id="pocketcard-selection-title" tabindex="-1">Choose accommodations</h2>
+          <p id="pocketcard-selection-description">Select the records to include on this PocketCard.</p>
+          <p id="pocketcard-selection-status" class="status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="pocketcard-actions">
+          <button id="save-pocketcard-selections" class="btn-health" type="button">Save to PocketCard</button>
+          <button id="cancel-pocketcard-selections" class="btn-health" type="button">Cancel</button>
         </div>
       </div>
 
@@ -178,6 +191,37 @@
         <ul id="medications" class="cards"></ul>
       </details>
 
+    </section>
+
+    <section id="pocketcard-screen" class="pocketcard-screen" hidden aria-labelledby="pocketcard-heading">
+      <div class="pocketcard-header">
+        <div>
+          <h1 id="pocketcard-heading" tabindex="-1">PocketCard</h1>
+          <p>Bundle accommodations for different care settings, such as a clinic, hospital, or emergency department.</p>
+          <p class="status">PocketCards are saved in this browser for this patient.</p>
+        </div>
+        <button id="pocketcard-back-to-record" class="btn-health" type="button">Back to patient record</button>
+      </div>
+
+      <div id="pocketcard-list-view">
+        <div class="pocketcard-list-heading">
+          <h2>Your PocketCards</h2>
+          <button id="pocketcard-create" class="btn-health" type="button">Create a PocketCard</button>
+        </div>
+        <p id="pocketcard-status" class="status" role="status" aria-live="polite"></p>
+        <div id="pocketcard-list" class="pocketcard-list"></div>
+      </div>
+
+      <section id="pocketcard-editor" class="pocketcard-editor" hidden aria-labelledby="pocketcard-editor-heading">
+        <h2 id="pocketcard-editor-heading" tabindex="-1">Create a PocketCard</h2>
+        <label for="pocketcard-name">Name this card for a care setting</label>
+        <input id="pocketcard-name" type="text" maxlength="80" autocomplete="off" placeholder="For example, Emergency department">
+        <p id="pocketcard-editor-summary" class="status">No accommodations selected yet.</p>
+        <div class="pocketcard-actions">
+          <button id="pocketcard-choose-accommodations" class="btn-health" type="button">Choose accommodations</button>
+          <button id="pocketcard-cancel-editor" class="btn-health" type="button">Cancel</button>
+        </div>
+      </section>
     </section>
   </main>
 

@@ -20,6 +20,7 @@ var cameBackFromAuth = params.has("code") || params.has("error") || params.has("
 var recordMenuToggle = document.getElementById("record-menu-toggle");
 var recordMenu = document.getElementById("record-menu");
 var printRecordButton = document.getElementById("print-record");
+var pocketCardButton = document.getElementById("open-pocketcard");
 
 function setRecordMenuOpen(isOpen) {
   recordMenu.hidden = !isOpen;
@@ -50,6 +51,12 @@ printRecordButton.addEventListener("click", function () {
   window.print();
 });
 
+pocketCardButton.addEventListener("click", function () {
+  setRecordMenuOpen(false);
+  if (pocketCardSelectionMode) cancelPocketCardSelection();
+  openPocketCardScreen();
+});
+
 // Let patients collapse or reopen all record sections together.
 var sectionToggle = document.getElementById("toggle-record-sections");
 var sectionToggleLabel = document.getElementById("section-toggle-label");
@@ -77,6 +84,7 @@ updateSectionToggleLabel();
 
 // Post-login display preferences.
 var recordPanel = document.getElementById("record");
+var pocketCardScreen = document.getElementById("pocketcard-screen");
 var highContrastToggle = document.getElementById("high-contrast-toggle");
 var largeTextToggle = document.getElementById("large-text-toggle");
 var zoomOutButton = document.getElementById("zoom-out");
@@ -118,6 +126,8 @@ zoomLevel = Math.max(0.8, Math.min(1.6, Math.round(zoomLevel * 10) / 10));
 function updateDisplayPreferences() {
   recordPanel.classList.toggle("high-contrast", highContrastEnabled);
   recordPanel.classList.toggle("large-text", largeTextEnabled);
+  pocketCardScreen.classList.toggle("high-contrast", highContrastEnabled);
+  pocketCardScreen.classList.toggle("large-text", largeTextEnabled);
   highContrastToggle.setAttribute("aria-pressed", highContrastEnabled ? "true" : "false");
   largeTextToggle.setAttribute("aria-pressed", largeTextEnabled ? "true" : "false");
   highContrastToggle.textContent = highContrastEnabled ? "High contrast: On" : "High contrast: Off";
@@ -127,6 +137,7 @@ function updateDisplayPreferences() {
 function updateZoom(value) {
   zoomLevel = Math.max(0.8, Math.min(1.6, Math.round(value * 10) / 10));
   recordPanel.style.zoom = zoomLevel.toFixed(1);
+  pocketCardScreen.style.zoom = zoomLevel.toFixed(1);
   zoomValue.textContent = Math.round(zoomLevel * 100) + "%";
   zoomOutButton.disabled = zoomLevel <= 0.8;
   zoomInButton.disabled = zoomLevel >= 1.6;
@@ -154,8 +165,11 @@ updateDisplayPreferences();
 updateZoom(zoomLevel);
 
 // Patient and record loading.
+var currentPatientId = "";
+
 function loadRecord(client) {
   var patientId = client.patient.id;
+  currentPatientId = String(patientId || "");
 
   return client.patient.read()
     .then(function (patient) {
@@ -315,12 +329,12 @@ function renderDevices(useStatements, devices) {
     var device = byId[referenceId];
     var label = reference.display || deviceName(device) || codeText(device && device.type) || "Mobility aid or device";
     var detail = codeText((use.reasonCode || [])[0]) || "In use";
-    entries.push({ name: label, detail: detail });
+    entries.push({ resourceId: use.id ? "DeviceUseStatement/" + use.id : "", group: "Mobility aids and devices", name: label, detail: detail });
   });
   activeDevices.forEach(function (device) {
     var name = deviceName(device) || codeText(device.type) || "Device";
     if (!entries.some(function (entry) { return entry.name.toLowerCase() === name.toLowerCase(); })) {
-      entries.push({ name: name, detail: "Active device" });
+      entries.push({ resourceId: device.id ? "Device/" + device.id : "", group: "Mobility aids and devices", name: name, detail: "Active device" });
     }
   });
   if (entries.length && (useStatements.failed || devices.failed)) {
@@ -356,6 +370,8 @@ function renderFlags(search) {
         : "";
       var detail = [codeText(flag.category), periodText].filter(Boolean).join(" · ");
       return {
+        resourceId: flag.id ? "Flag/" + flag.id : "",
+        group: "Patient flags",
         name: codeText(flag.code) || "Patient flag",
         detail: detail
       };
@@ -397,14 +413,14 @@ function renderPrecautions(conditions, allergies) {
     .filter(function (item) { return isActiveClinicalStatus(item.clinicalStatus, ["active", "recurrence", "relapse"]); })
     .map(function (item) {
       var detail = [codeText(item.clinicalStatus), noteText(item.note)].filter(Boolean).join(" · ");
-      return { name: codeText(item.code) || "Condition", detail: detail };
+      return { resourceId: item.id ? "Condition/" + item.id : "", group: "Conditions", name: codeText(item.code) || "Condition", detail: detail };
     });
   var allergyItems = allergies.items
     .filter(function (item) { return isActiveClinicalStatus(item.clinicalStatus); })
     .map(function (item) {
       var reaction = (item.reaction || []).map(function (entry) { return codeText((entry.manifestation || [])[0]); }).filter(Boolean).join(", ");
       var detail = [item.criticality ? "Criticality: " + item.criticality : "", codeText(item.clinicalStatus), reaction, noteText(item.note)].filter(Boolean).join(" · ");
-      return { name: codeText(item.code) || "Allergy or intolerance", detail: detail };
+      return { resourceId: item.id ? "AllergyIntolerance/" + item.id : "", group: "Allergies", name: codeText(item.code) || "Allergy or intolerance", detail: detail };
     });
   if (conditions.failed) conditionItems = [{ name: "Conditions could not be loaded", detail: "Please try again later." }];
   if (allergies.failed) allergyItems = [{ name: "Allergies could not be loaded", detail: "Please try again later." }];
@@ -436,16 +452,38 @@ function renderMedications(search) {
       return parts.join(" · ");
     }).filter(Boolean).join(" · ");
     var date = formatDate(item.authoredOn);
-    return { name: medication, detail: [dosage, date ? "Prescribed " + date : ""].filter(Boolean).join(" · ") };
+    return { resourceId: item.id ? "MedicationRequest/" + item.id : "", group: "Active prescriptions", name: medication, detail: [dosage, date ? "Prescribed " + date : ""].filter(Boolean).join(" · ") };
   });
   status.textContent = entries.length ? "Active prescriptions on record" : "No active prescriptions are recorded.";
   renderCards(document.getElementById("medications"), entries);
 }
 // Shared display helpers.
 function renderCards(list, entries) {
+  list._pocketEntries = entries.slice();
   list.textContent = "";
   entries.forEach(function (entry) {
     var item = document.createElement("li");
+
+    if (pocketCardSelectionMode && entry.resourceId) {
+      var choice = document.createElement("label");
+      var checkbox = document.createElement("input");
+      choice.className = "pocketcard-choice";
+      checkbox.type = "checkbox";
+      checkbox.checked = !!pocketCardSelectedItems[entry.resourceId];
+      checkbox.setAttribute("aria-label", "Include " + entry.name + " in this PocketCard");
+      checkbox.addEventListener("change", function () {
+        if (checkbox.checked) {
+          pocketCardSelectedItems[entry.resourceId] = entry;
+        } else {
+          delete pocketCardSelectedItems[entry.resourceId];
+        }
+        updatePocketCardSelectionSummary();
+      });
+      choice.appendChild(checkbox);
+      choice.appendChild(document.createTextNode("Include in PocketCard"));
+      item.appendChild(choice);
+    }
+
     var title = document.createElement("span");
     title.className = "item-title";
     title.textContent = entry.name;
@@ -459,6 +497,216 @@ function renderCards(list, entries) {
     list.appendChild(item);
   });
 }
+
+var pocketCardSelectionMode = false;
+var pocketCardEditingId = "";
+var pocketCardDraftName = "";
+var pocketCardSelectedItems = {};
+var pocketCardSelectionBackup = {};
+
+function pocketCardStorageKey() {
+  return "wellpocket-pocketcards:" + encodeURIComponent(currentPatientId);
+}
+
+function readPocketCards() {
+  if (!currentPatientId) return [];
+  try {
+    var saved = localStorage.getItem(pocketCardStorageKey());
+    var parsed = saved ? JSON.parse(saved) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function writePocketCards(cards) {
+  if (!currentPatientId) return false;
+  try {
+    localStorage.setItem(pocketCardStorageKey(), JSON.stringify(cards));
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+function openPocketCardScreen(message) {
+  document.getElementById("record").hidden = true;
+  pocketCardScreen.hidden = false;
+  document.getElementById("pocketcard-list-view").hidden = false;
+  document.getElementById("pocketcard-editor").hidden = true;
+  renderPocketCardList(message);
+  pocketCardScreen.scrollIntoView();
+  document.getElementById("pocketcard-heading").focus();
+}
+
+function returnToPatientRecord() {
+  pocketCardScreen.hidden = true;
+  document.getElementById("record").hidden = false;
+  sectionToggle.focus();
+}
+
+function renderPocketCardList(message) {
+  var list = document.getElementById("pocketcard-list");
+  var status = document.getElementById("pocketcard-status");
+  var cards = readPocketCards();
+  list.textContent = "";
+  status.textContent = message || (cards.length ? "Choose a card to edit or create a new one." : "No PocketCards yet. Create one for a care setting.");
+
+  cards.forEach(function (card) {
+    var article = document.createElement("article");
+    var title = document.createElement("h3");
+    var count = document.createElement("p");
+    var items = document.createElement("ul");
+    var edit = document.createElement("button");
+    article.className = "pocketcard-card";
+    title.textContent = card.name || "PocketCard";
+    count.className = "status";
+    count.textContent = (card.items || []).length + ((card.items || []).length === 1 ? " accommodation" : " accommodations");
+    items.className = "pocketcard-item-list";
+    (card.items || []).forEach(function (entry) {
+      var item = document.createElement("li");
+      var label = entry.group ? entry.group + ": " : "";
+      item.textContent = label + (entry.name || "Accommodation") + (entry.detail ? " — " + entry.detail : "");
+      items.appendChild(item);
+    });
+    edit.type = "button";
+    edit.className = "btn-health";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", function () {
+      openPocketCardEditor(card.id);
+    });
+    article.appendChild(title);
+    article.appendChild(count);
+    if (items.children.length) article.appendChild(items);
+    article.appendChild(edit);
+    list.appendChild(article);
+  });
+
+  if (!cards.length) {
+    var empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "Your saved PocketCards will appear here.";
+    list.appendChild(empty);
+  }
+}
+
+function openPocketCardEditor(cardId) {
+  var cards = readPocketCards();
+  var card = cards.filter(function (item) { return item.id === cardId; })[0] || null;
+  pocketCardEditingId = card ? card.id : "pocketcard-" + Date.now() + "-" + Math.floor(Math.random() * 1000000);
+  pocketCardDraftName = card ? card.name : "";
+  pocketCardSelectedItems = {};
+  (card && Array.isArray(card.items) ? card.items : []).forEach(function (entry) {
+    if (entry && entry.resourceId) pocketCardSelectedItems[entry.resourceId] = entry;
+  });
+  document.getElementById("pocketcard-name").value = pocketCardDraftName;
+  document.getElementById("pocketcard-editor-heading").textContent = card ? "Edit PocketCard" : "Create a PocketCard";
+  document.getElementById("pocketcard-editor-summary").textContent = pocketCardSelectionSummaryText();
+  document.getElementById("pocketcard-list-view").hidden = true;
+  document.getElementById("pocketcard-editor").hidden = false;
+  document.getElementById("pocketcard-name").focus();
+}
+
+function pocketCardSelectionSummaryText() {
+  var count = Object.keys(pocketCardSelectedItems).length;
+  return count ? count + (count === 1 ? " accommodation selected." : " accommodations selected.") : "No accommodations selected yet.";
+}
+
+function updatePocketCardSelectionSummary() {
+  var summary = pocketCardSelectionSummaryText();
+  document.getElementById("pocketcard-editor-summary").textContent = summary;
+  document.getElementById("pocketcard-selection-status").textContent = summary;
+}
+
+function refreshRecordCardLists() {
+  Array.prototype.slice.call(document.querySelectorAll("#record .cards")).forEach(function (list) {
+    renderCards(list, list._pocketEntries || []);
+  });
+}
+
+function startPocketCardSelection() {
+  pocketCardDraftName = document.getElementById("pocketcard-name").value.trim();
+  if (!pocketCardDraftName) {
+    document.getElementById("pocketcard-editor-summary").textContent = "Enter a name for this care setting before choosing accommodations.";
+    document.getElementById("pocketcard-name").focus();
+    return;
+  }
+  pocketCardSelectionBackup = JSON.parse(JSON.stringify(pocketCardSelectedItems));
+  pocketCardSelectionMode = true;
+  pocketCardScreen.hidden = true;
+  document.getElementById("record").hidden = false;
+  document.getElementById("pocketcard-selection-toolbar").hidden = false;
+  document.getElementById("pocketcard-selection-title").textContent = "Choose accommodations for " + pocketCardDraftName;
+  document.getElementById("pocketcard-selection-status").textContent = pocketCardSelectionSummaryText();
+  recordSections.forEach(function (section) { section.open = true; });
+  updateSectionToggleLabel();
+  refreshRecordCardLists();
+  document.getElementById("pocketcard-selection-toolbar").scrollIntoView();
+  document.getElementById("pocketcard-selection-title").focus();
+}
+
+function cancelPocketCardSelection() {
+  if (!pocketCardSelectionMode) return;
+  pocketCardSelectedItems = JSON.parse(JSON.stringify(pocketCardSelectionBackup));
+  pocketCardSelectionMode = false;
+  document.getElementById("pocketcard-selection-toolbar").hidden = true;
+  refreshRecordCardLists();
+  updatePocketCardSelectionSummary();
+  pocketCardScreen.hidden = false;
+  document.getElementById("record").hidden = true;
+  document.getElementById("pocketcard-list-view").hidden = true;
+  document.getElementById("pocketcard-editor").hidden = false;
+  pocketCardScreen.scrollIntoView();
+  document.getElementById("pocketcard-editor-heading").focus();
+}
+
+function savePocketCardSelections() {
+  pocketCardDraftName = document.getElementById("pocketcard-name").value.trim() || pocketCardDraftName;
+  if (!pocketCardDraftName) {
+    document.getElementById("pocketcard-selection-status").textContent = "Enter a name for this care setting before saving.";
+    return;
+  }
+  var cards = readPocketCards();
+  var card = {
+    id: pocketCardEditingId,
+    name: pocketCardDraftName,
+    items: Object.keys(pocketCardSelectedItems).map(function (id) { return pocketCardSelectedItems[id]; })
+  };
+  var existingIndex = cards.map(function (item) { return item.id; }).indexOf(card.id);
+  if (existingIndex >= 0) cards[existingIndex] = card;
+  else cards.push(card);
+  if (!writePocketCards(cards)) {
+    document.getElementById("pocketcard-selection-status").textContent = "Couldn't save this PocketCard in this browser. Check browser storage settings and try again.";
+    return;
+  }
+  pocketCardSelectionMode = false;
+  document.getElementById("pocketcard-selection-toolbar").hidden = true;
+  refreshRecordCardLists();
+  document.getElementById("record").hidden = true;
+  pocketCardScreen.hidden = false;
+  document.getElementById("pocketcard-list-view").hidden = false;
+  document.getElementById("pocketcard-editor").hidden = true;
+  renderPocketCardList('Saved "' + pocketCardDraftName + '".');
+  pocketCardScreen.scrollIntoView();
+  document.getElementById("pocketcard-heading").focus();
+}
+
+document.getElementById("pocketcard-create").addEventListener("click", function () {
+  openPocketCardEditor("");
+});
+document.getElementById("pocketcard-choose-accommodations").addEventListener("click", startPocketCardSelection);
+document.getElementById("save-pocketcard-selections").addEventListener("click", savePocketCardSelections);
+document.getElementById("cancel-pocketcard-selections").addEventListener("click", cancelPocketCardSelection);
+document.getElementById("pocketcard-cancel-editor").addEventListener("click", function () {
+  pocketCardScreen.hidden = false;
+  document.getElementById("pocketcard-editor").hidden = true;
+  document.getElementById("pocketcard-list-view").hidden = false;
+  renderPocketCardList("PocketCard changes were discarded.");
+});
+document.getElementById("pocketcard-back-to-record").addEventListener("click", function () {
+  if (pocketCardSelectionMode) cancelPocketCardSelection();
+  returnToPatientRecord();
+});
 function showRecordError(message) {
   var node = document.getElementById("record-error");
   node.hidden = false;
