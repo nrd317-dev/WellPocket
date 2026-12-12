@@ -17,6 +17,38 @@ var cameBackFromAuth = params.has("code") || params.has("error") || params.has("
   location.href = "./";
 });
 
+var recordMenuToggle = document.getElementById("record-menu-toggle");
+var recordMenu = document.getElementById("record-menu");
+var printRecordButton = document.getElementById("print-record");
+
+function setRecordMenuOpen(isOpen) {
+  recordMenu.hidden = !isOpen;
+  recordMenuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  recordMenuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+}
+
+recordMenuToggle.addEventListener("click", function () {
+  setRecordMenuOpen(recordMenu.hidden);
+});
+
+document.addEventListener("click", function (event) {
+  if (!recordMenu.hidden && !recordMenu.contains(event.target) && !recordMenuToggle.contains(event.target)) {
+    setRecordMenuOpen(false);
+  }
+});
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && !recordMenu.hidden) {
+    setRecordMenuOpen(false);
+    recordMenuToggle.focus();
+  }
+});
+
+printRecordButton.addEventListener("click", function () {
+  setRecordMenuOpen(false);
+  window.print();
+});
+
 // Let patients collapse or reopen all record sections together.
 var sectionToggle = document.getElementById("toggle-record-sections");
 var sectionToggleLabel = document.getElementById("section-toggle-label");
