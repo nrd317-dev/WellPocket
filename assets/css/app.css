@@ -1123,3 +1123,106 @@ dd {
 #record.high-contrast #open-pocketcard:hover {
   background: #eee;
 }
+
+
+/* Respect the hidden attribute on the accommodation selection toolbar */
+.pocketcard-selection-toolbar[hidden] {
+  display: none;
+}
+
+/* Keep card names on the left and actions on the right */
+.pocketcard-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pocketcard-card h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.pocketcard-card-actions {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pocketcard-card-actions .btn-health {
+  margin: 0;
+}
+
+.pocketcard-view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.pocketcard-view-header h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.pocketcard-view-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pocketcard-view-item {
+  padding: 0.9rem 1rem;
+  border: 1px solid #d1dde3;
+  border-radius: 0.55rem;
+  background: #fff;
+}
+
+.pocketcard-view-group {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: #334e5e;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+#record.high-contrast .record-menu-item#open-pocketcard,
+#record.high-contrast .record-menu-item#open-pocketcard:focus,
+#record.high-contrast .record-menu-item#open-pocketcard:hover {
+  border: 2px solid #000 !important;
+  background-color: #fff !important;
+  color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
+}
+
+#record.high-contrast #open-pocketcard-label {
+  color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
+}
+
+#record.high-contrast .record-menu-item#open-pocketcard:hover {
+  background-color: #eee !important;
+}
+
+#pocketcard-screen.high-contrast .pocketcard-view-item {
+  border: 2px solid #000;
+  background: #fff;
+  color: #000;
+}
+
+#pocketcard-screen.high-contrast .pocketcard-view-group {
+  color: #000;
+}
+
+@media (max-width: 38rem) {
+  .pocketcard-view-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
