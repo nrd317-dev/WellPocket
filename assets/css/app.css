@@ -670,9 +670,9 @@ dd {
 
 .section-icon {
   display: block;
-  flex: 0 0 0.8em;
-  width: 0.8em;
-  height: 0.8em;
+  flex: 0 0 0.95em;
+  width: 0.95em;
+  height: 0.95em;
   color: #187a77;
 }
 
@@ -1225,4 +1225,38 @@ dd {
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+
+/* Match each patient section border to its icon color */
+#record > details[aria-labelledby="patient-heading"] {
+  border-color: #187a77;
+}
+
+#record > details[aria-labelledby="flags-heading"] {
+  border-color: #b01e24;
+}
+
+#record > details[aria-labelledby="devices-heading"] {
+  border-color: #2879aa;
+}
+
+#record > details[aria-labelledby="precautions-heading"] {
+  border-color: #8b5b9e;
+}
+
+#record > details[aria-labelledby="medications-heading"] {
+  border-color: #46846e;
+}
+
+/* In high contrast, keep the borders matched to the high contrast icon colors */
+#record.high-contrast > details[aria-labelledby="patient-heading"],
+#record.high-contrast > details[aria-labelledby="devices-heading"],
+#record.high-contrast > details[aria-labelledby="precautions-heading"],
+#record.high-contrast > details[aria-labelledby="medications-heading"] {
+  border-color: #000;
+}
+
+#record.high-contrast > details[aria-labelledby="flags-heading"] {
+  border-color: #b00020;
 }
