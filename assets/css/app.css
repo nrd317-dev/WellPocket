@@ -699,3 +699,160 @@ dd {
 #record.high-contrast .section-icon-flag {
   color: #b00020;
 }
+
+
+/* Signed-in patient header actions */
+.record-header-shell {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.record-header {
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0;
+}
+
+.record-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 2.8rem;
+  width: 2.8rem;
+  height: 2.8rem;
+  padding: 0.55rem;
+  border: 1px solid #b8dedb;
+  border-radius: 0.7rem;
+  background: #e8f6f5;
+  color: #15807d;
+  cursor: pointer;
+}
+
+.record-menu-toggle svg {
+  display: block;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.record-menu-toggle:hover {
+  border-color: #98cfc9;
+  background: #d7efed;
+}
+
+.record-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: min(14rem, calc(100vw - 2rem));
+  padding: 0.5rem;
+  border: 1px solid #bdcbd4;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 0.5rem 1.5rem rgb(15 40 60 / 18%);
+}
+
+.record-menu[hidden] {
+  display: none;
+}
+
+.record-menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0.65rem 0.8rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: #16324f;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.record-menu-item:hover {
+  background: #edf6f7;
+}
+
+#sign-out {
+  margin-top: 0.2rem;
+  border-top: 1px solid #d8e1e6;
+  border-radius: 0;
+  padding-top: 0.8rem;
+}
+
+#record.high-contrast .record-menu {
+  border: 2px solid #000;
+  background: #fff;
+}
+
+#record.high-contrast .record-menu-toggle {
+  border: 2px solid #000;
+  background: #000;
+  color: #fff;
+}
+
+#record.high-contrast .record-menu-item {
+  color: #000;
+}
+
+#record.high-contrast .record-menu-item:hover {
+  background: #eee;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  #signed-out,
+  .record-header-actions,
+  .record-menu,
+  .record-menu-toggle,
+  .record-actions,
+  .accessibility-controls {
+    display: none !important;
+  }
+
+  #record {
+    display: block !important;
+  }
+
+  .record-header-shell {
+    margin-bottom: 0.5rem;
+  }
+
+  .record-header {
+    margin: 0;
+    padding: 0.5rem 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+  }
+
+  .record-header::before,
+  .record-header::after {
+    display: none;
+  }
+
+  #record > details:not([open]) > :not(summary) {
+    display: block !important;
+  }
+
+  #record > details {
+    break-inside: avoid;
+  }
+}
