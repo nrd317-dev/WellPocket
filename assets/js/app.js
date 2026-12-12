@@ -534,6 +534,7 @@ function openPocketCardScreen(message) {
   pocketCardScreen.hidden = false;
   document.getElementById("pocketcard-list-view").hidden = false;
   document.getElementById("pocketcard-editor").hidden = true;
+  document.getElementById("pocketcard-view").hidden = true;
   renderPocketCardList(message);
   pocketCardScreen.scrollIntoView();
   document.getElementById("pocketcard-heading").focus();
@@ -550,35 +551,38 @@ function renderPocketCardList(message) {
   var status = document.getElementById("pocketcard-status");
   var cards = readPocketCards();
   list.textContent = "";
-  status.textContent = message || (cards.length ? "Choose a card to edit or create a new one." : "No PocketCards yet. Create one for a care setting.");
+  status.textContent = message || (cards.length ? "Open a card to view its accommodations or edit it." : "No PocketCards yet. Create one for a care setting.");
 
   cards.forEach(function (card) {
     var article = document.createElement("article");
     var title = document.createElement("h3");
-    var count = document.createElement("p");
-    var items = document.createElement("ul");
+    var actions = document.createElement("div");
+    var view = document.createElement("button");
     var edit = document.createElement("button");
     article.className = "pocketcard-card";
     title.textContent = card.name || "PocketCard";
-    count.className = "status";
-    count.textContent = (card.items || []).length + ((card.items || []).length === 1 ? " accommodation" : " accommodations");
-    items.className = "pocketcard-item-list";
-    (card.items || []).forEach(function (entry) {
-      var item = document.createElement("li");
-      var label = entry.group ? entry.group + ": " : "";
-      item.textContent = label + (entry.name || "Accommodation") + (entry.detail ? " — " + entry.detail : "");
-      items.appendChild(item);
+    actions.className = "pocketcard-card-actions";
+
+    view.type = "button";
+    view.className = "btn-health";
+    view.textContent = "View";
+    view.setAttribute("aria-label", "View " + (card.name || "PocketCard"));
+    view.addEventListener("click", function () {
+      openPocketCardView(card.id);
     });
+
     edit.type = "button";
     edit.className = "btn-health";
     edit.textContent = "Edit";
+    edit.setAttribute("aria-label", "Edit " + (card.name || "PocketCard"));
     edit.addEventListener("click", function () {
       openPocketCardEditor(card.id);
     });
+
+    actions.appendChild(view);
+    actions.appendChild(edit);
     article.appendChild(title);
-    article.appendChild(count);
-    if (items.children.length) article.appendChild(items);
-    article.appendChild(edit);
+    article.appendChild(actions);
     list.appendChild(article);
   });
 
@@ -588,6 +592,55 @@ function renderPocketCardList(message) {
     empty.textContent = "Your saved PocketCards will appear here.";
     list.appendChild(empty);
   }
+}
+
+function openPocketCardView(cardId) {
+  var card = readPocketCards().filter(function (item) { return item.id === cardId; })[0];
+  if (!card) {
+    renderPocketCardList("This PocketCard couldn't be found. Please choose another card.");
+    return;
+  }
+
+  var heading = document.getElementById("pocketcard-view-heading");
+  var content = document.getElementById("pocketcard-view-items");
+  heading.textContent = card.name || "PocketCard";
+  content.textContent = "";
+  var items = Array.isArray(card.items) ? card.items : [];
+
+  if (!items.length) {
+    var empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "No accommodations have been added to this PocketCard yet.";
+    content.appendChild(empty);
+  } else {
+    var list = document.createElement("ul");
+    list.className = "pocketcard-view-list";
+    items.forEach(function (entry) {
+      var item = document.createElement("li");
+      var group = document.createElement("span");
+      var title = document.createElement("span");
+      item.className = "pocketcard-view-item";
+      group.className = "pocketcard-view-group";
+      group.textContent = entry.group || "Accommodation";
+      title.className = "item-title";
+      title.textContent = entry.name || "Accommodation";
+      item.appendChild(group);
+      item.appendChild(title);
+      if (entry.detail) {
+        var detail = document.createElement("span");
+        detail.className = "item-detail";
+        detail.textContent = entry.detail;
+        item.appendChild(detail);
+      }
+      list.appendChild(item);
+    });
+    content.appendChild(list);
+  }
+
+  document.getElementById("pocketcard-list-view").hidden = true;
+  document.getElementById("pocketcard-editor").hidden = true;
+  document.getElementById("pocketcard-view").hidden = false;
+  document.getElementById("pocketcard-view-heading").focus();
 }
 
 function openPocketCardEditor(cardId) {
@@ -604,6 +657,7 @@ function openPocketCardEditor(cardId) {
   document.getElementById("pocketcard-editor-summary").textContent = pocketCardSelectionSummaryText();
   document.getElementById("pocketcard-list-view").hidden = true;
   document.getElementById("pocketcard-editor").hidden = false;
+  document.getElementById("pocketcard-view").hidden = true;
   document.getElementById("pocketcard-name").focus();
 }
 
@@ -656,6 +710,7 @@ function cancelPocketCardSelection() {
   document.getElementById("record").hidden = true;
   document.getElementById("pocketcard-list-view").hidden = true;
   document.getElementById("pocketcard-editor").hidden = false;
+  document.getElementById("pocketcard-view").hidden = true;
   pocketCardScreen.scrollIntoView();
   document.getElementById("pocketcard-editor-heading").focus();
 }
@@ -686,6 +741,7 @@ function savePocketCardSelections() {
   pocketCardScreen.hidden = false;
   document.getElementById("pocketcard-list-view").hidden = false;
   document.getElementById("pocketcard-editor").hidden = true;
+  document.getElementById("pocketcard-view").hidden = true;
   renderPocketCardList('Saved "' + pocketCardDraftName + '".');
   pocketCardScreen.scrollIntoView();
   document.getElementById("pocketcard-heading").focus();
@@ -697,9 +753,16 @@ document.getElementById("pocketcard-create").addEventListener("click", function 
 document.getElementById("pocketcard-choose-accommodations").addEventListener("click", startPocketCardSelection);
 document.getElementById("save-pocketcard-selections").addEventListener("click", savePocketCardSelections);
 document.getElementById("cancel-pocketcard-selections").addEventListener("click", cancelPocketCardSelection);
+document.getElementById("pocketcard-back-to-list").addEventListener("click", function () {
+  document.getElementById("pocketcard-view").hidden = true;
+  document.getElementById("pocketcard-list-view").hidden = false;
+  renderPocketCardList();
+  document.getElementById("pocketcard-list-heading").focus();
+});
 document.getElementById("pocketcard-cancel-editor").addEventListener("click", function () {
   pocketCardScreen.hidden = false;
   document.getElementById("pocketcard-editor").hidden = true;
+  document.getElementById("pocketcard-view").hidden = true;
   document.getElementById("pocketcard-list-view").hidden = false;
   renderPocketCardList("PocketCard changes were discarded.");
 });
