@@ -1111,3 +1111,15 @@ dd {
     display: none !important;
   }
 }
+
+
+/* Keep PocketCard consistent with Print in high-contrast mode */
+#record.high-contrast #open-pocketcard {
+  border: 2px solid #000;
+  background: #fff;
+  color: #000;
+}
+
+#record.high-contrast #open-pocketcard:hover {
+  background: #eee;
+}
