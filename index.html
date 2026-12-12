@@ -66,9 +66,20 @@
     <p id="record-error" class="error" role="alert" hidden></p>
 
     <section id="record" hidden aria-label="Patient record">
+      <div class="record-header-shell">
       <header class="record-header">
         <span class="brand-well">Well</span><span class="brand-pocket">Pocket</span>
+        <button id="record-menu-toggle" class="record-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="record-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
       </header>
+      <div id="record-menu" class="record-menu" role="group" aria-label="Patient actions" hidden>
+        <button id="print-record" class="record-menu-item" type="button">Print</button>
+        <a href="./" id="sign-out" class="record-menu-item">Sign out</a>
+      </div>
+    </div>
 
       <div class="record-controls">
         <div class="patient-identity">
@@ -162,7 +173,6 @@
         <ul id="medications" class="cards"></ul>
       </details>
 
-      <p><a href="./" id="sign-out">Sign out</a></p>
     </section>
   </main>
 
