@@ -551,7 +551,7 @@ function renderPocketCardList(message) {
   var status = document.getElementById("pocketcard-status");
   var cards = readPocketCards();
   list.textContent = "";
-  status.textContent = message || (cards.length ? "Open a card to view its accommodations or edit it." : "No PocketCards yet. Create one for a care setting.");
+  status.textContent = message || (cards.length ? "View, edit, or delete a PocketCard." : "No PocketCards yet. Create one for a care setting.");
 
   cards.forEach(function (card) {
     var article = document.createElement("article");
@@ -559,6 +559,7 @@ function renderPocketCardList(message) {
     var actions = document.createElement("div");
     var view = document.createElement("button");
     var edit = document.createElement("button");
+    var deleteButton = document.createElement("button");
     article.className = "pocketcard-card";
     title.textContent = card.name || "PocketCard";
     actions.className = "pocketcard-card-actions";
@@ -579,8 +580,25 @@ function renderPocketCardList(message) {
       openPocketCardEditor(card.id);
     });
 
+    deleteButton.type = "button";
+    deleteButton.className = "btn-health pocketcard-delete";
+    deleteButton.textContent = "Delete";
+    deleteButton.setAttribute("aria-label", "Delete " + (card.name || "PocketCard"));
+    deleteButton.addEventListener("click", function () {
+      var remainingCards = readPocketCards().filter(function (savedCard) {
+        return savedCard.id !== card.id;
+      });
+      if (!writePocketCards(remainingCards)) {
+        document.getElementById("pocketcard-status").textContent = "Couldn't delete this PocketCard in this browser.";
+        return;
+      }
+      renderPocketCardList('Deleted "' + (card.name || "PocketCard") + '".');
+      document.getElementById("pocketcard-list-heading").focus();
+    });
+
     actions.appendChild(view);
     actions.appendChild(edit);
+    actions.appendChild(deleteButton);
     article.appendChild(title);
     article.appendChild(actions);
     list.appendChild(article);
