@@ -1260,3 +1260,24 @@ dd {
 #record.high-contrast > details[aria-labelledby="flags-heading"] {
   border-color: #b00020;
 }
+
+
+/* PocketCard title uses the same two-color wordmark as the main header */
+.pocketcard-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  white-space: nowrap;
+}
+
+/* Distinguish the destructive PocketCard action */
+.pocketcard-card-actions .pocketcard-delete {
+  border-color: #e2b3b3;
+  background: #fff0f0;
+  color: #8b1f1f;
+}
+
+.pocketcard-card-actions .pocketcard-delete:hover {
+  border-color: #c98282;
+  background: #fbe0e0;
+}
