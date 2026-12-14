@@ -93,11 +93,30 @@ var zoomResetButton = document.getElementById("zoom-reset");
 var zoomValue = document.getElementById("zoom-level");
 var settingsToggle = document.getElementById("settings-toggle");
 var accessibilitySettings = document.getElementById("accessibility-settings");
+var settingsClose = document.getElementById("settings-close");
 
 settingsToggle.addEventListener("click", function () {
-  var expanded = settingsToggle.getAttribute("aria-expanded") === "true";
-  settingsToggle.setAttribute("aria-expanded", expanded ? "false" : "true");
-  accessibilitySettings.hidden = expanded;
+  setRecordMenuOpen(false);
+  if (!accessibilitySettings.open) accessibilitySettings.showModal();
+  settingsToggle.setAttribute("aria-expanded", "true");
+  settingsClose.focus();
+});
+
+settingsClose.addEventListener("click", function () {
+  if (accessibilitySettings.open) accessibilitySettings.close();
+});
+
+accessibilitySettings.addEventListener("click", function (event) {
+  if (event.target !== accessibilitySettings) return;
+  var bounds = accessibilitySettings.getBoundingClientRect();
+  var outsideDialog = event.clientX < bounds.left || event.clientX > bounds.right ||
+    event.clientY < bounds.top || event.clientY > bounds.bottom;
+  if (outsideDialog && accessibilitySettings.open) accessibilitySettings.close();
+});
+
+accessibilitySettings.addEventListener("close", function () {
+  settingsToggle.setAttribute("aria-expanded", "false");
+  settingsToggle.focus();
 });
 
 function readDisplayPreference(key, fallback) {

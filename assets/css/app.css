@@ -1281,3 +1281,122 @@ dd {
   border-color: #c98282;
   background: #fbe0e0;
 }
+
+
+/* Settings now opens as a compact modal from the header menu */
+#settings-toggle {
+  border: 0;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: #16324f;
+}
+
+#settings-toggle:hover {
+  border: 0;
+  background: #edf6f7;
+}
+
+#settings-toggle .settings-icon {
+  margin-right: 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+#accessibility-settings.settings-dialog {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(32rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: min(82vh, 42rem);
+  margin: auto;
+  padding: 1rem 1.25rem;
+  overflow: auto;
+  border: 1px solid #bdcbd4;
+  border-radius: 1rem;
+  background: #fff;
+  color: #172b3a;
+  box-shadow: 0 1rem 3rem rgb(15 40 60 / 24%);
+}
+
+#accessibility-settings.settings-dialog:not([open]) {
+  display: none;
+}
+
+#accessibility-settings.settings-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+#accessibility-settings.settings-dialog::backdrop {
+  background: rgb(23 43 58 / 45%);
+}
+
+.settings-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.settings-dialog-header h2 {
+  margin: 0;
+}
+
+#settings-close {
+  display: grid;
+  flex: 0 0 2.5rem;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid #bdcbd4;
+  border-radius: 0.5rem;
+  background: #f5f8fa;
+  color: #172b3a;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#settings-close:hover {
+  background: #e8f6f5;
+}
+
+#accessibility-settings .accessibility-toggles,
+#accessibility-settings .zoom-controls {
+  width: 100%;
+}
+
+#record.high-contrast #settings-toggle {
+  border: 2px solid #000;
+  background: #fff;
+  color: #000;
+}
+
+#record.high-contrast #settings-toggle:hover {
+  background: #eee;
+}
+
+#record.high-contrast #settings-toggle .settings-icon {
+  color: #000;
+  -webkit-text-fill-color: #000;
+}
+
+#record.high-contrast #accessibility-settings.settings-dialog {
+  border: 2px solid #000;
+  background: #fff;
+  color: #000;
+}
+
+@media (max-width: 34rem) {
+  #accessibility-settings.settings-dialog {
+    width: calc(100vw - 1.25rem);
+    padding: 0.9rem;
+  }
+}
