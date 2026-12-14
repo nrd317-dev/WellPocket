@@ -1400,3 +1400,24 @@ dd {
     padding: 0.9rem;
   }
 }
+
+
+/* Match menu icons to the Settings gear size */
+.record-menu-item {
+  gap: 0.55rem;
+}
+
+.record-menu-icon,
+#settings-toggle .settings-icon {
+  display: block;
+  flex: 0 0 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+#settings-toggle .settings-icon {
+  margin-right: 0;
+  font-size: 1.25rem;
+  line-height: 1.25rem;
+  text-align: center;
+}
