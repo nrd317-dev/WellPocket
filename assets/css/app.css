@@ -592,7 +592,8 @@ dd {
 }
 
 #record.large-text #settings-toggle .settings-icon {
-  font-size: 1.55rem;
+  font-size: 0.75rem;
+  line-height: 0.75rem;
 }
 
 #record.high-contrast .accessibility-controls {
@@ -1402,7 +1403,7 @@ dd {
 }
 
 
-/* Keep the menu icons compact and consistent */
+/* Keep all header menu icons small and the same size */
 .record-menu-item {
   gap: 0.45rem;
 }
@@ -1410,14 +1411,14 @@ dd {
 .record-menu-icon,
 #settings-toggle .settings-icon {
   display: block;
-  flex: 0 0 0.9rem;
-  width: 0.9rem;
-  height: 0.9rem;
+  flex: 0 0 0.75rem;
+  width: 0.75rem;
+  height: 0.75rem;
 }
 
 #settings-toggle .settings-icon {
   margin-right: 0;
-  font-size: 0.9rem;
-  line-height: 0.9rem;
+  font-size: 0.75rem;
+  line-height: 0.75rem;
   text-align: center;
 }
