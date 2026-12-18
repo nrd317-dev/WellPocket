@@ -1178,7 +1178,8 @@ dd {
   list-style: none;
 }
 
-.pocketcard-view-item {
+.pocketcard-view-item,
+.pocketcard-view-details {
   padding: 0.9rem 1rem;
   border: 1px solid #d1dde3;
   border-radius: 0.55rem;
@@ -1211,7 +1212,8 @@ dd {
   background-color: #eee !important;
 }
 
-#pocketcard-screen.high-contrast .pocketcard-view-item {
+#pocketcard-screen.high-contrast .pocketcard-view-item,
+#pocketcard-screen.high-contrast .pocketcard-view-details {
   border: 2px solid #000;
   background: #fff;
   color: #000;
@@ -1461,6 +1463,17 @@ dd {
   overflow-wrap: anywhere;
 }
 
+.pocketcard-view-details h3 {
+  margin: 0 0 0.3rem;
+  color: #334e5e;
+  font-size: 0.9rem;
+}
+
+#pocketcard-screen.high-contrast .pocketcard-view-details h3 {
+  color: #000;
+}
+
 .pocketcard-view-details p {
+  margin: 0;
   white-space: pre-wrap;
 }
