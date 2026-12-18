@@ -8,15 +8,13 @@ Repository: https://github.com/nrd317-dev/WellPocket
 
 ## Launch instructions
 
-1. Open [WellPocket patient launch](https://nrd317-dev.github.io/WellPocket/launch.html).
+1. Open [WellPocket patient launch](https://nrd317-dev.github.io/WellPocket/).
 2. Use the **SMART Health IT R4 sandbox**. The app is configured for **patient standalone** launch. There are no public configuration values to enter in the WellPocket launch page.
 3. Follow the sandbox prompts to select and sign in as a synthetic patient. If you prefer to search the sample records first, open the [patient picker](https://nrd317-dev.github.io/WellPocket/launch/launch.html), select **Browse patients**, and choose a sample patient.
-4. After the sandbox returns you to WellPocket, look for the patient's name and the sections **About Me**, **Patient Flags**, **Mobility Aids and Devices**, **Conditions and Allergies**, and **Active Prescriptions**. Sections start expanded. Some sections may say that no active records are recorded or that data could not be loaded.
-5. To explore the app, use **Collapse All** / **Expand All** or open the header menu for **Print**, **PocketCard**, and **Settings**. PocketCard lets you select accommodations and add details to a card.
-
-**Launch verification:** The published URLs could not be reached from the environment used to prepare this README. A complete sandbox sign-in and return to the patient screen has not been verified here. The expected result is the patient screen described in step 4.
-
-If the site is unavailable, the repository owner can publish it in **Settings → Pages → Build and deployment** by selecting **Deploy from a branch**, **main**, and **/(root)**. Wait for the Pages deployment to finish, then reopen the launch URL above. The [hosting check](https://nrd317-dev.github.io/WellPocket/health.html) can show whether the static site is being served.
+4. After the sandbox returns you to WellPocket, look for the patient's name and the sections **About Me**, **Patient Flags**, **Mobility Aids and Devices**, **Conditions and Allergies**, and **Active Prescriptions**. Sections start expanded and can be individually collapsed, or all at once using **Collapse All** / **Expand All**. Some sections may say that no active records are recorded or that data could not be loaded.
+5. To explore the app, open the header menu for **Print**, **PocketCard**, and **Settings**.
+6. Settings lets you turn on high contrast or zoom in/out.
+7. PocketCard lets you create your own accommodation cards that pulls specific patient accommodations and devices. Select "create a pocketcard" to create a new one, then give it a title and/or add additional details. Once specific accommodations are selected from the chart and saved, they can be viewed and a QR Code generated. 
 
 ## Requirement 1: Working app and clear purpose
 
