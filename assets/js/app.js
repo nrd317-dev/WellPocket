@@ -519,6 +519,7 @@ function renderCards(list, entries) {
 
 var pocketCardSelectionMode = false;
 var pocketCardEditingId = "";
+var pocketCardViewedId = "";
 var pocketCardDraftName = "";
 var pocketCardSelectedItems = {};
 var pocketCardSelectionBackup = {};
@@ -638,6 +639,7 @@ function openPocketCardView(cardId) {
     return;
   }
 
+  pocketCardViewedId = card.id;
   var heading = document.getElementById("pocketcard-view-heading");
   var content = document.getElementById("pocketcard-view-items");
   heading.textContent = card.name || "PocketCard";
@@ -800,6 +802,56 @@ function savePocketCardSelections() {
   pocketCardScreen.scrollIntoView();
   document.getElementById("pocketcard-heading").focus();
 }
+
+var pocketCardQrDialog = document.getElementById("pocketcard-qr-dialog");
+var pocketCardQrImage = document.getElementById("pocketcard-qr-image");
+var pocketCardQrStatus = document.getElementById("pocketcard-qr-status");
+var pocketCardQrRequest = 0;
+
+document.getElementById("pocketcard-qr-button").addEventListener("click", async function () {
+  var card = readPocketCards().filter(function (item) { return item.id === pocketCardViewedId; })[0];
+  if (!card) return;
+  var request = ++pocketCardQrRequest;
+  pocketCardQrImage.hidden = true;
+  pocketCardQrImage.removeAttribute("src");
+  pocketCardQrStatus.textContent = "Preparing QR code…";
+  pocketCardQrDialog.showModal();
+  document.getElementById("pocketcard-qr-close").focus();
+
+  try {
+    if (typeof qrcode !== "function" || typeof PocketCardShare === "undefined") {
+      throw new Error("QR generator unavailable");
+    }
+    var link = await PocketCardShare.createLink(card, window.location.href);
+    if (!pocketCardQrDialog.open || request !== pocketCardQrRequest) return;
+    var qr = qrcode(0, "M");
+    qr.addData(link, "Byte");
+    try {
+      qr.make();
+    } catch (error) {
+      pocketCardQrStatus.textContent = "This card is too long for one QR code. Shorten the additional details or select fewer accommodations, then try again.";
+      return;
+    }
+    pocketCardQrImage.src = qr.createDataURL(6, 24);
+    pocketCardQrImage.hidden = false;
+    pocketCardQrStatus.textContent = "Scan this code with a phone camera.";
+  } catch (error) {
+    if (pocketCardQrDialog.open && request === pocketCardQrRequest) {
+      pocketCardQrStatus.textContent = "The QR code couldn't be created. Please try again.";
+    }
+  }
+});
+
+document.getElementById("pocketcard-qr-close").addEventListener("click", function () {
+  pocketCardQrDialog.close();
+});
+
+pocketCardQrDialog.addEventListener("close", function () {
+  pocketCardQrRequest++;
+  pocketCardQrImage.hidden = true;
+  pocketCardQrImage.removeAttribute("src");
+  document.getElementById("pocketcard-qr-button").focus();
+});
 
 document.getElementById("pocketcard-create").addEventListener("click", function () {
   openPocketCardEditor("");
