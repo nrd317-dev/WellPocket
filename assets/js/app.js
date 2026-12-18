@@ -642,47 +642,49 @@ function openPocketCardView(cardId) {
   var content = document.getElementById("pocketcard-view-items");
   heading.textContent = card.name || "PocketCard";
   content.textContent = "";
+  var list = document.createElement("ul");
+  list.className = "pocketcard-view-list";
+
   if (typeof card.details === "string" && card.details.trim()) {
-    var details = document.createElement("section");
-    var detailsHeading = document.createElement("h3");
-    var detailsText = document.createElement("p");
-    details.className = "pocketcard-view-details";
+    var details = document.createElement("li");
+    var detailsHeading = document.createElement("span");
+    var detailsText = document.createElement("span");
+    details.className = "pocketcard-view-item pocketcard-view-details";
+    detailsHeading.className = "pocketcard-view-group";
     detailsHeading.textContent = "Additional details";
+    detailsText.className = "item-detail";
     detailsText.textContent = card.details;
     details.appendChild(detailsHeading);
     details.appendChild(detailsText);
-    content.appendChild(details);
+    list.appendChild(details);
   }
-  var items = Array.isArray(card.items) ? card.items : [];
 
+  var items = Array.isArray(card.items) ? card.items : [];
+  items.forEach(function (entry) {
+    var item = document.createElement("li");
+    var group = document.createElement("span");
+    var title = document.createElement("span");
+    item.className = "pocketcard-view-item";
+    group.className = "pocketcard-view-group";
+    group.textContent = entry.group || "Accommodation";
+    title.className = "item-title";
+    title.textContent = entry.name || "Accommodation";
+    item.appendChild(group);
+    item.appendChild(title);
+    if (entry.detail) {
+      var detail = document.createElement("span");
+      detail.className = "item-detail";
+      detail.textContent = entry.detail;
+      item.appendChild(detail);
+    }
+    list.appendChild(item);
+  });
+  if (list.children.length) content.appendChild(list);
   if (!items.length) {
     var empty = document.createElement("p");
     empty.className = "empty";
     empty.textContent = "No accommodations have been added to this PocketCard yet.";
     content.appendChild(empty);
-  } else {
-    var list = document.createElement("ul");
-    list.className = "pocketcard-view-list";
-    items.forEach(function (entry) {
-      var item = document.createElement("li");
-      var group = document.createElement("span");
-      var title = document.createElement("span");
-      item.className = "pocketcard-view-item";
-      group.className = "pocketcard-view-group";
-      group.textContent = entry.group || "Accommodation";
-      title.className = "item-title";
-      title.textContent = entry.name || "Accommodation";
-      item.appendChild(group);
-      item.appendChild(title);
-      if (entry.detail) {
-        var detail = document.createElement("span");
-        detail.className = "item-detail";
-        detail.textContent = entry.detail;
-        item.appendChild(detail);
-      }
-      list.appendChild(item);
-    });
-    content.appendChild(list);
   }
 
   document.getElementById("pocketcard-list-view").hidden = true;
