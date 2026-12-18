@@ -1,31 +1,53 @@
 # WellPocket
 
-A static SMART on FHIR patient viewer hosted on GitHub Pages. It uses the SMART Health IT R4 sandbox for patient sign-in and displays patient details, active patient flags, devices, conditions, allergies, and active prescriptions. Record sections are open by default and can be collapsed.
+WellPocket is a patient focused SMART on FHIR viewer. It brings a patient's recorded information and personal care accommodations into one readable screen.
+
+## Launch instructions
+
+1. Open [WellPocket patient launch](https://nrd317-dev.github.io/WellPocket/launch.html).
+2. Use the **SMART Health IT R4 sandbox**. The app is configured for **patient standalone** launch. There are no public configuration values to enter in the WellPocket launch page.
+3. Follow the sandbox prompts to select and sign in as a synthetic patient. If you prefer to search the sample records first, open the [patient picker](https://nrd317-dev.github.io/WellPocket/launch/launch.html), select **Browse patients**, and choose a sample patient.
+4. After the sandbox returns you to WellPocket, look for the patient's name and the sections **About Me**, **Patient Flags**, **Mobility Aids and Devices**, **Conditions and Allergies**, and **Active Prescriptions**. Sections start expanded. Some sections may say that no active records are recorded or that data could not be loaded.
+5. To explore the app, use **Collapse All** / **Expand All** or open the header menu for **Print**, **PocketCard**, and **Settings**. PocketCard lets you select accommodations and add details to a card.
+
+**Launch verification:** The published URLs could not be reached from the environment used to prepare this README. A complete sandbox sign-in and return to the patient screen has not been verified here. The expected result is the patient screen described in step 4.
+
+If the site is unavailable, the repository owner can publish it in **Settings → Pages → Build and deployment** by selecting **Deploy from a branch**, **main**, and **/(root)**. Wait for the Pages deployment to finish, then reopen the launch URL above. The [hosting check](https://nrd317-dev.github.io/WellPocket/health.html) can show whether the static site is being served.
+
+## Requirement 1: Working app and clear purpose
+
+WellPocket is intended for patients and people helping them communicate care needs. It groups patient details, flags, devices, conditions, allergies, and prescriptions into sections. Compared with a basic starter patient viewer, it adds collapsible sections, accessibility settings, printing, and PocketCards for different care settings. A card can include selected accommodations and additional details.
+
+## Requirement 2: FHIR data retrieval and use
+
+The app reads the selected `Patient` through the FHIR client. It searches `Flag`, `DeviceUseStatement`, `Device`, `Condition`, `AllergyIntolerance`, and `MedicationRequest` using the selected patient ID and requests up to 100 entries per search.
+
+The Patient supplies the name and available demographic and contact details. Flags are shown when active. The app relates device use statements to devices by reference and displays active devices and uses. It shows conditions with active, recurrence, or relapse clinical status, active allergies, and active medication requests. Available details such as dates, dosage, and notes are shown where supported. Selected entries can be included in a PocketCard.
+
+## Requirement 3: SMART workflow and settings
+
+The launch page starts the SMART Health IT R4 patient standalone workflow. The sandbox guides patient sign-in and returns the browser to the app, where the FHIR client loads the selected record. The app uses the JavaScript `fhirclient` SDK version 3.0.1. Reviewers using the published launch page do not need to enter a client secret or other application credentials.
+
+## Requirement 4: Accurate and understandable information
+
+The app groups information under labeled sections with icons and provides large text, zoom, and high contrast options. Missing fields may be shown as **Not recorded**. Empty results are described as no active records recorded; failed requests have separate messages where possible. These messages describe the data returned by the sandbox, not a guarantee that a patient has no relevant condition or allergy. Searches request up to 100 entries per resource type, so larger records may be incomplete.
+
+## Requirement 5: Responsible development
+
+Use synthetic sandbox patients for review. This README contains no credentials, and the reviewer steps do not require an application secret. Do not enter real patient information into sample PocketCards. Cards are stored in the browser; a shared QR code contains a copy of the card that anyone with the code can read. A shared copy does not automatically update when the original changes. WellPocket is a demonstration and is not a substitute for a complete clinical record.
+
+## Requirement 6: Kill the Clipboard
+
+Not applicable. PocketCards let patients bundle selected accommodations and share a card, but the app does not implement a dedicated clipboard replacement workflow.
 
 ## Project layout
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | App markup and OAuth callback target. |
-| `assets/css/app.css` | Shared patient-view styles. |
-| `assets/js/app.js` | OAuth callback, FHIR requests, and record rendering. |
-| `launch.html` | Starts the patient-standalone SMART launch. |
-| `assets/js/launch.js` | Configures the sandbox and starts OAuth. |
-| `launch/launch.html` | Optional sample-patient picker. |
-| `assets/css/patient-picker.css` | Picker page styles. |
-| `assets/js/patient-picker.js` | Patient selection and SMART launch. |
-| `health.html` | Static hosting smoke check. |
-| `.nojekyll` | Serves repository files as-is on GitHub Pages. |
-
-## Publish and open
-
-In **Settings → Pages → Build and deployment**, select **Deploy from a branch**, then **main** and **/(root)**. Open the published `launch.html` page to sign in. The SMART sandbox returns to `index.html`, which handles the OAuth response and loads the selected patient's record. The larger sample-patient chooser is available at `launch/launch.html`.
-
-The default project-site URLs are:
-
-- App: `https://<owner>.github.io/<repo>/`
-- Sign-in: `https://<owner>.github.io/<repo>/launch.html`
-- Patient picker: `https://<owner>.github.io/<repo>/launch/launch.html`
-- Health check: `https://<owner>.github.io/<repo>/health.html`
-
-A repository named `<owner>.github.io` publishes at the domain root instead of under a repository path.
+| `index.html` | Main patient screen and launch return page |
+| `launch.html` | Patient standalone launch |
+| `launch/launch.html` | Sample patient picker |
+| `pocketcard.html` | PocketCard screen |
+| `assets/js/app.js` | Patient data display and card selection |
+| `assets/css/app.css` | App styles |
+| `health.html` | Static hosting check |
