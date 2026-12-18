@@ -67,13 +67,18 @@ The app distinguishes failed searches from searches with no active results where
 
 | Component | Included in WellPocket | 
 | --- | --- |
-| **Launch Type** | The launch page starts the SMART Health IT R4 patient standalone workflow. The sandbox guides patient sign-in and returns the browser to the app, where the FHIR client loads the selected record. The FHIR server URL (iss) is supplied directly by the app's launch configuration/page, and the patient launch context is returned after the user signs in and picks a patient in the SMART Health IT R4 sandbox. |
+| **Launch Type** | The launch page starts the SMART Health IT R4 patient standalone workflow. The sandbox guides patient sign-in and returns the browser to the app, where the FHIR client loads the selected record. The FHIR server URL (iss) is supplied directly by the app's launch configuration/page, and the patient launch context is returned after the user signs in and picks a synthetic patient in the SMART Health IT R4 sandbox.|
 | FHIR server base URL (iss)| |
 | Client ID | |
 | Scopes | |
 | Redirect URI | |
-| Starting Authorization FHIR.oauth2.authorize()| |
-| Completing authorization FHIR.oauth2.ready() | |
+| Starting Authorization | Launch.html calls FHIR.oauth2.authorize({ iss, clientId, scope, redirectUri }). It saves OAuth state in browser storage, and redirects the browser to the SMART Health IT R4 sandbox authorization server. |
+| Completing authorization | Called in assets/js/app.js when the sandbox redirects back to index.html. It handles the authorization callback, exchanges the authorization code for an access token, and returns the initialized client object. FHIR.oauth2.ready()
+  .then(function (client) {
+    document.getElementById("signed-out").hidden = true;
+    document.getElementById("record").hidden = false;
+    return loadRecord(client);
+  }) |
 
 The app uses the JavaScript `fhirclient` SDK version 3.0.1. Reviewers using the published launch page do not need to enter a client secret or other application credentials.
 
