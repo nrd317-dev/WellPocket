@@ -19,7 +19,32 @@ If the site is unavailable, the repository owner can publish it in **Settings â†
 
 ## Requirement 1: Working app and clear purpose
 
-WellPocket is intended for patients and people helping them communicate care needs. It groups patient details, flags, devices, conditions, allergies, and prescriptions into sections. Compared with a basic starter patient viewer, it adds collapsible sections, accessibility settings, printing, and PocketCards for different care settings. A card can include selected accommodations and additional details.
+### Who it is for
+
+WellPocket is for patients who want to understand their recorded information and communicate accommodations to care teams. Caregivers and support people can help a patient review or share a PocketCard.
+
+### Problem addressed
+
+Patients may need to repeat accommodation requests across care settings. Their relevant information can also be spread across different parts of a health record. WellPocket brings key details into one view and lets patients prepare a reusable summary of their needs.
+
+### What users can do
+
+- Review the patientâ€™s details, active flags, mobility aids and devices, conditions, allergies, and active prescriptions.
+- Collapse or expand sections, adjust text size, zoom and contrast in Settings, or print the view.
+- Create a PocketCard for a care setting, select accommodations from the record and add personal details.
+- View, edit, delete or share a PocketCard using its QR code. Someone scanning the code can open the shared card on a phone.
+
+### Demonstration
+
+1. Open the [patient launch page](https://nrd317-dev.github.io/WellPocket/launch.html) and follow the sandbox sign-in steps above using a synthetic patient.
+2. On the patient screen, review the sections and use **Collapse all** to shorten the view. Expand a section to see its details.
+3. Open **PocketCard** from the header menu and select **Create a PocketCard**.
+4. Follow the prompts to name the card, add details and select accommodations on the patient screen. Save the selection to the PocketCard.
+5. View the saved card and select **QR Code** to show the code for sharing. Use a synthetic card for the demonstration.
+
+### Improvements beyond the starter
+
+The starter patient viewer provided a foundation for displaying a SMART patient record. WellPocket adds a grouped view of flags, devices, conditions, allergies and prescriptions, along with collapsible sections and accessibility controls. The PocketCard workflow lets patients assemble a care setting summary and share it through a QR code. This gives patients a way to communicate selected accommodations during a visit.
 
 ## Requirement 2: FHIR data retrieval and use
 
