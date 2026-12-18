@@ -23,9 +23,19 @@ WellPocket is intended for patients and people helping them communicate care nee
 
 ## Requirement 2: FHIR data retrieval and use
 
-The app reads the selected `Patient` through the FHIR client. It searches `Flag`, `DeviceUseStatement`, `Device`, `Condition`, `AllergyIntolerance`, and `MedicationRequest` using the selected patient ID and requests up to 100 entries per search.
+The chart maps the SMART Health IT R4 sandbox data to the code in [assets/js/app.js](assets/js/app.js). After reading the selected patient, the app searches each related resource with `?patient=<patient ID>&_count=100` using `searchResources` and `client.request`.
 
-The Patient supplies the name and available demographic and contact details. Flags are shown when active. The app relates device use statements to devices by reference and displays active devices and uses. It shows conditions with active, recurrence, or relapse clinical status, active allergies, and active medication requests. Available details such as dates, dosage, and notes are shown where supported. Selected entries can be included in a PocketCard.
+| Sandbox | FHIR resource | Code in `assets/js/app.js` | Relationship and use |
+| --- | --- | --- | --- |
+| SMART Health IT R4 | `Patient` | `loadRecord`, `client.patient.read()`, `renderPatient` | Supplies the selected patient ID for the searches. Displays the name, birth date, age, gender, contact details and preferred language when available. |
+| SMART Health IT R4 | `Flag` | `searchResources`, `renderFlags` | Searches by patient ID. Displays active flags with their category and period when available. |
+| SMART Health IT R4 | `DeviceUseStatement` | `searchResources`, `renderDevices` | Searches by patient ID. Links active use statements to devices through the device reference and displays the aid or device in use. |
+| SMART Health IT R4 | `Device` | `searchResources`, `renderDevices` | Searches by patient ID. Supplies device names and types for the linked use statements and displays other active devices, avoiding duplicate names. |
+| SMART Health IT R4 | `Condition` | `searchResources`, `renderPrecautions` | Searches by patient ID. Displays conditions with active, recurrence or relapse clinical status, along with available notes. |
+| SMART Health IT R4 | `AllergyIntolerance` | `searchResources`, `renderPrecautions` | Searches by patient ID. Displays active allergies with available criticality, reactions and notes. |
+| SMART Health IT R4 | `MedicationRequest` | `searchResources`, `renderMedications` | Searches by patient ID. Displays active prescriptions with available dosage instructions and prescription dates. |
+
+The app distinguishes failed searches from searches with no active results where possible. Selected entries can be added to a PocketCard. Each search requests up to 100 entries, and the app does not follow additional result pages.
 
 ## Requirement 3: SMART workflow and settings
 
