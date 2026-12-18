@@ -1460,3 +1460,89 @@ dd {
 .pocketcard-view-details .item-detail {
   white-space: pre-wrap;
 }
+
+
+/* Share a saved PocketCard */
+.pocketcard-view-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pocketcard-view-title .btn-health {
+  width: auto;
+  min-height: 2.6rem;
+  padding: 0.45rem 0.8rem;
+}
+
+.pocketcard-qr-dialog {
+  width: min(30rem, calc(100vw - 2rem));
+  max-height: 85vh;
+  margin: auto;
+  padding: 1rem 1.25rem;
+  overflow: auto;
+  border: 1px solid #bdcbd4;
+  border-radius: 1rem;
+  background: #fff;
+  color: #172b3a;
+  box-shadow: 0 1rem 3rem rgb(15 40 60 / 24%);
+}
+
+.pocketcard-qr-dialog::backdrop {
+  background: rgb(23 43 58 / 45%);
+}
+
+.pocketcard-qr-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pocketcard-qr-heading h3 {
+  margin: 0;
+}
+
+.pocketcard-qr-close {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid #bdcbd4;
+  border-radius: 0.5rem;
+  background: #f5f8fa;
+  color: #172b3a;
+  font: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.pocketcard-qr-image {
+  display: block;
+  width: min(100%, 25rem);
+  height: auto;
+  margin: 0.75rem auto;
+  image-rendering: pixelated;
+}
+
+.pocketcard-qr-image[hidden],
+.pocketcard-qr-dialog:not([open]) {
+  display: none;
+}
+
+#pocketcard-screen.high-contrast .pocketcard-qr-dialog {
+  border: 2px solid #000;
+  background: #fff;
+  color: #000;
+}
+
+.shared-pocketcard-header {
+  margin-bottom: 1rem;
+}
+
+.shared-pocketcard-header h1,
+.shared-pocketcard-header h2 {
+  margin: 0 0 0.5rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
