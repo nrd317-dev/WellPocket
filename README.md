@@ -108,10 +108,14 @@ While there is still a print function in the menu, this can reduce the need to u
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Main patient screen and launch return page |
-| `launch.html` | Patient standalone launch |
-| `launch/launch.html` | Sample patient picker |
-| `pocketcard.html` | PocketCard screen |
-| `assets/js/app.js` | Patient data display and card selection |
-| `assets/css/app.css` | App styles |
-| `health.html` | Static hosting check |
+| `index.html` | App markup and OAuth callback target. |
+| `assets/css/app.css` | Shared patient-view styles. |
+| `assets/js/app.js` | OAuth callback, FHIR requests, and record rendering. |
+| `launch.html` | Starts the patient-standalone SMART launch. |
+| `assets/js/launch.js` | Configures the sandbox and starts OAuth. |
+| `launch/launch.html` | Optional sample-patient picker. |
+| `assets/css/patient-picker.css` | Picker page styles. |
+| `assets/js/patient-picker.js` | Patient selection and SMART launch. |
+| `health.html` | Static hosting smoke check. |
+| `.nojekyll` | Serves repository files as-is on GitHub Pages. |
+
