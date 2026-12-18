@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>WellPocket | SMART Patient App</title>
-  <link rel="stylesheet" href="./assets/css/app.css?v=pocketcard-bubbles-2">
+  <link rel="stylesheet" href="./assets/css/app.css?v=pocketcard-qr-1">
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
 
 </head>
@@ -233,10 +233,23 @@
 
       <section id="pocketcard-view" class="pocketcard-view" hidden aria-labelledby="pocketcard-view-heading">
         <div class="pocketcard-view-header">
-          <h2 id="pocketcard-view-heading" tabindex="-1"></h2>
+          <div class="pocketcard-view-title">
+            <h2 id="pocketcard-view-heading" tabindex="-1"></h2>
+            <button id="pocketcard-qr-button" class="btn-health" type="button" aria-haspopup="dialog" aria-controls="pocketcard-qr-dialog">QR Code</button>
+          </div>
           <button id="pocketcard-back-to-list" class="btn-health" type="button">Back to PocketCards</button>
         </div>
         <div id="pocketcard-view-items" class="pocketcard-view-items"></div>
+        <dialog id="pocketcard-qr-dialog" class="pocketcard-qr-dialog" aria-labelledby="pocketcard-qr-title">
+          <div class="pocketcard-qr-heading">
+            <h3 id="pocketcard-qr-title">Share PocketCard</h3>
+            <button id="pocketcard-qr-close" class="pocketcard-qr-close" type="button" aria-label="Close QR Code">×</button>
+          </div>
+          <p>Anyone who scans this code can view this copy of the card, including its accommodations and additional details.</p>
+          <img id="pocketcard-qr-image" class="pocketcard-qr-image" alt="QR code for this PocketCard" hidden>
+          <p id="pocketcard-qr-status" class="status" role="status" aria-live="polite"></p>
+          <p class="status">Create a new code after editing the card.</p>
+        </dialog>
       </section>
 
       <section id="pocketcard-editor" class="pocketcard-editor" hidden aria-labelledby="pocketcard-editor-heading">
@@ -255,6 +268,8 @@
     </section>
   </main>
 
-  <script defer src="./assets/js/app.js?v=pocketcard-bubbles-2"></script>
+  <script defer src="./assets/js/vendor/qrcode.js"></script>
+  <script defer src="./assets/js/pocketcard-share.js"></script>
+  <script defer src="./assets/js/app.js?v=pocketcard-qr-1"></script>
 </body>
 </html>
