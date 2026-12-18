@@ -243,8 +243,11 @@
         <h2 id="pocketcard-editor-heading" tabindex="-1">Create a PocketCard</h2>
         <label for="pocketcard-name">Name this card for a care setting</label>
         <input id="pocketcard-name" type="text" maxlength="80" autocomplete="off" placeholder="For example, Emergency department">
+        <label for="pocketcard-details">Additional details (optional)</label>
+        <textarea id="pocketcard-details" rows="5" placeholder="Add anything else you want the care team to know."></textarea>
         <p id="pocketcard-editor-summary" class="status">No accommodations selected yet.</p>
         <div class="pocketcard-actions">
+          <button id="pocketcard-save-editor" class="btn-health" type="button">Save PocketCard</button>
           <button id="pocketcard-choose-accommodations" class="btn-health" type="button">Choose accommodations</button>
           <button id="pocketcard-cancel-editor" class="btn-health" type="button">Cancel</button>
         </div>

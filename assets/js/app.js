@@ -642,6 +642,17 @@ function openPocketCardView(cardId) {
   var content = document.getElementById("pocketcard-view-items");
   heading.textContent = card.name || "PocketCard";
   content.textContent = "";
+  if (typeof card.details === "string" && card.details.trim()) {
+    var details = document.createElement("section");
+    var detailsHeading = document.createElement("h3");
+    var detailsText = document.createElement("p");
+    details.className = "pocketcard-view-details";
+    detailsHeading.textContent = "Additional details";
+    detailsText.textContent = card.details;
+    details.appendChild(detailsHeading);
+    details.appendChild(detailsText);
+    content.appendChild(details);
+  }
   var items = Array.isArray(card.items) ? card.items : [];
 
   if (!items.length) {
@@ -690,6 +701,7 @@ function openPocketCardEditor(cardId) {
     if (entry && entry.resourceId) pocketCardSelectedItems[entry.resourceId] = entry;
   });
   document.getElementById("pocketcard-name").value = pocketCardDraftName;
+  document.getElementById("pocketcard-details").value = card && typeof card.details === "string" ? card.details : "";
   document.getElementById("pocketcard-editor-heading").textContent = card ? "Edit PocketCard" : "Create a PocketCard";
   document.getElementById("pocketcard-editor-summary").textContent = pocketCardSelectionSummaryText();
   document.getElementById("pocketcard-list-view").hidden = true;
@@ -753,22 +765,25 @@ function cancelPocketCardSelection() {
 }
 
 function savePocketCardSelections() {
-  pocketCardDraftName = document.getElementById("pocketcard-name").value.trim() || pocketCardDraftName;
+  pocketCardDraftName = document.getElementById("pocketcard-name").value.trim();
+  var status = document.getElementById(pocketCardSelectionMode ? "pocketcard-selection-status" : "pocketcard-editor-summary");
   if (!pocketCardDraftName) {
-    document.getElementById("pocketcard-selection-status").textContent = "Enter a name for this care setting before saving.";
+    status.textContent = "Enter a name for this care setting before saving.";
+    if (!pocketCardSelectionMode) document.getElementById("pocketcard-name").focus();
     return;
   }
   var cards = readPocketCards();
   var card = {
     id: pocketCardEditingId,
     name: pocketCardDraftName,
+    details: document.getElementById("pocketcard-details").value.trim(),
     items: Object.keys(pocketCardSelectedItems).map(function (id) { return pocketCardSelectedItems[id]; })
   };
   var existingIndex = cards.map(function (item) { return item.id; }).indexOf(card.id);
   if (existingIndex >= 0) cards[existingIndex] = card;
   else cards.push(card);
   if (!writePocketCards(cards)) {
-    document.getElementById("pocketcard-selection-status").textContent = "Couldn't save this PocketCard in this browser. Check browser storage settings and try again.";
+    status.textContent = "Couldn't save this PocketCard in this browser. Check browser storage settings and try again.";
     return;
   }
   pocketCardSelectionMode = false;
@@ -787,6 +802,7 @@ function savePocketCardSelections() {
 document.getElementById("pocketcard-create").addEventListener("click", function () {
   openPocketCardEditor("");
 });
+document.getElementById("pocketcard-save-editor").addEventListener("click", savePocketCardSelections);
 document.getElementById("pocketcard-choose-accommodations").addEventListener("click", startPocketCardSelection);
 document.getElementById("save-pocketcard-selections").addEventListener("click", savePocketCardSelections);
 document.getElementById("cancel-pocketcard-selections").addEventListener("click", cancelPocketCardSelection);

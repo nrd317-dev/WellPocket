@@ -1422,3 +1422,45 @@ dd {
   line-height: 1rem;
   text-align: center;
 }
+
+
+/* Settings gear and PocketCard details */
+#settings-toggle .settings-icon,
+#record.large-text #settings-toggle .settings-icon {
+  flex: 0 0 1.15rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  font-size: 1.15rem;
+  line-height: 1.15rem;
+}
+
+#pocketcard-details {
+  display: block;
+  width: 100%;
+  min-height: 7rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #718096;
+  border-radius: 0.5rem;
+  font: inherit;
+  resize: vertical;
+}
+
+#pocketcard-details:focus-visible {
+  outline: 3px solid #075985;
+  outline-offset: 3px;
+}
+
+#pocketcard-screen.high-contrast #pocketcard-details {
+  border: 2px solid #000;
+  background: #fff;
+  color: #000;
+}
+
+.pocketcard-view-details {
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.pocketcard-view-details p {
+  white-space: pre-wrap;
+}
