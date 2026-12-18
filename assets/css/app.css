@@ -1548,29 +1548,30 @@ dd {
 }
 
 
-/* Give collapsed patient sections a subtle tint matching their borders. */
+/* Match each collapsed section to a visible, light version of its border. */
 @media screen {
-  #record > details[aria-labelledby="patient-heading"]:not([open]) {
-    background-color: #f4faf9;
+  #record > details[aria-labelledby="patient-heading"] {
+    --collapsed-section-bg: #e5f5f2;
   }
 
-  #record > details[aria-labelledby="flags-heading"]:not([open]) {
-    background-color: #fdf5f5;
+  #record > details[aria-labelledby="flags-heading"] {
+    --collapsed-section-bg: #fce8e8;
   }
 
-  #record > details[aria-labelledby="devices-heading"]:not([open]) {
-    background-color: #f3f9fc;
+  #record > details[aria-labelledby="devices-heading"] {
+    --collapsed-section-bg: #e5f2fb;
   }
 
-  #record > details[aria-labelledby="precautions-heading"]:not([open]) {
-    background-color: #faf6fb;
+  #record > details[aria-labelledby="precautions-heading"] {
+    --collapsed-section-bg: #f2e8f5;
   }
 
-  #record > details[aria-labelledby="medications-heading"]:not([open]) {
-    background-color: #f4f9f6;
+  #record > details[aria-labelledby="medications-heading"] {
+    --collapsed-section-bg: #e7f4ec;
   }
 
+  #record > details:not([open]),
   #record.high-contrast > details:not([open]) {
-    background-color: #fff;
+    background-color: var(--collapsed-section-bg, #fff);
   }
 }
