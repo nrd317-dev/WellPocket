@@ -2,6 +2,9 @@
 
 WellPocket is a patient focused SMART on FHIR viewer. It brings a patient's recorded information and personal care accommodations into one readable screen.
 
+App: https://nrd317-dev.github.io/WellPocket/launch.html
+Repository: 
+
 ## Launch instructions
 
 1. Open [WellPocket patient launch](https://nrd317-dev.github.io/WellPocket/launch.html).
