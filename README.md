@@ -65,6 +65,18 @@ The app distinguishes failed searches from searches with no active results where
 
 ## Requirement 3: SMART workflow and settings
 
+| Component | Included in WellPocket | 
+| --- | --- |
+| Launch Type | |
+| FHIR server base URL (iss)| |
+| Client ID | |
+| Scopes | |
+| Redirect URI | |
+| Starting Authorization 
+FHIR.oauth2.authorize()| |
+| Completing authorization
+FHIR.oauth2.ready() | |
+
 The launch page starts the SMART Health IT R4 patient standalone workflow. The sandbox guides patient sign-in and returns the browser to the app, where the FHIR client loads the selected record. The app uses the JavaScript `fhirclient` SDK version 3.0.1. Reviewers using the published launch page do not need to enter a client secret or other application credentials.
 
 ## Requirement 4: Accurate and understandable information
