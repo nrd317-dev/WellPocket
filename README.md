@@ -73,7 +73,20 @@ The app groups information under labeled sections with icons and provides large 
 
 ## Requirement 5: Responsible development
 
-Use synthetic sandbox patients for review. This README contains no credentials, and the reviewer steps do not require an application secret. Do not enter real patient information into sample PocketCards. Cards are stored in the browser; a shared QR code contains a copy of the card that anyone with the code can read. A shared copy does not automatically update when the original changes. WellPocket is a demonstration and is not a substitute for a complete clinical record.
+### Synthetic data
+
+WellPocket is configured to use the SMART Health IT R4 sandbox for the reviewer workflow. Select a synthetic patient for demonstrations and use fictional details in PocketCards.
+
+### Secret protection
+
+The README and its launch steps contain no access tokens, passwords or application secrets. The public sandbox workflow does not require reviewers to enter an application secret. Credential handling across the entire repository has not been independently verified.
+
+### Limitations
+
+- WellPocket displays data returned by the sandbox. Missing or incomplete records can leave sections empty, and a failed request may leave a section unavailable.
+- The app filters for current records and requests up to 100 entries per resource search. It does not load additional pages of results.
+- PocketCards are saved in the current browser. A shared QR code contains a copy of the card, which anyone with the code can read. Later edits do not update that copy.
+- WellPocket is a demonstration and cannot establish that the displayed record is complete or clinically current.
 
 ## Requirement 6: Kill the Clipboard
 
