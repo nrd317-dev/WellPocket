@@ -41,7 +41,9 @@ Use synthetic sandbox patients for review. This README contains no credentials, 
 
 ## Requirement 6: Kill the Clipboard
 
-PocketCards support the “Kill the Clipboard” goal by letting patients create a digital summary of accommodations for a care setting. Each card can include selected accommodations and additional details. The patient can display a QR code for the card so another person can scan it and open a copy on their phone. This can reduce the need to repeat accommodation requests on paper. Share the code only with someone who should see the card. A shared copy reflects the card when the code was generated.
+PocketCards support the “Kill the Clipboard” goal by letting patients create a digital summary of accommodations for a specific care setting. Each card can include selected accommodations and additional details in the form of free-text. Anyone who scans the QR code, which contains different data depending on the PocketCard the patient is actively viewing, is able to view all accommodations from their mobile device without any personally identifying data attached.
+
+While there is still a print function in the menu, this can reduce the need to use physical paper to share accommodations. The code should only be shared with someone who needs see the card. A shared copy reflects the card when the code was generated.
 
 ## Project layout
 
