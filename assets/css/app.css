@@ -1546,3 +1546,31 @@ dd {
   text-align: left;
   overflow-wrap: anywhere;
 }
+
+
+/* Give collapsed patient sections a subtle tint matching their borders. */
+@media screen {
+  #record > details[aria-labelledby="patient-heading"]:not([open]) {
+    background-color: #f4faf9;
+  }
+
+  #record > details[aria-labelledby="flags-heading"]:not([open]) {
+    background-color: #fdf5f5;
+  }
+
+  #record > details[aria-labelledby="devices-heading"]:not([open]) {
+    background-color: #f3f9fc;
+  }
+
+  #record > details[aria-labelledby="precautions-heading"]:not([open]) {
+    background-color: #faf6fb;
+  }
+
+  #record > details[aria-labelledby="medications-heading"]:not([open]) {
+    background-color: #f4f9f6;
+  }
+
+  #record.high-contrast > details:not([open]) {
+    background-color: #fff;
+  }
+}
