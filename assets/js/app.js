@@ -201,7 +201,8 @@ function loadRecord(client) {
         searchResources(client, "Condition", patientId),
         searchResources(client, "AllergyIntolerance", patientId),
         searchResources(client, "MedicationRequest", patientId),
-        searchResources(client, "Observation", patientId)
+        searchResources(client, "Observation", patientId),
+        searchResources(client, "VisionPrescription", patientId)
       ]);
     })
     .then(function (groups) {
@@ -210,6 +211,7 @@ function loadRecord(client) {
       renderPrecautions(groups[3], groups[4]);
       renderMedications(groups[5]);
       renderObservations(groups[6]);
+      renderVisionPrescriptions(groups[7]);
     })
     .catch(function () {
       ["patient-name", "patient-gender", "patient-birth-date", "patient-age", "emergency-contact", "preferred-contact", "preferred-language"].forEach(function (id) {
@@ -541,6 +543,56 @@ function renderObservations(search) {
   });
 
   status.textContent = entries.length ? "Observations on record" : "No observations are recorded.";
+  renderCards(list, entries);
+}
+
+// Vision prescriptions contain one or more lens specifications.
+function visionLensDetails(lens) {
+  var parts = [];
+  if (lens.eye) parts.push(lens.eye === "right" ? "Right eye" : lens.eye === "left" ? "Left eye" : lens.eye);
+  var product = codeText(lens.product);
+  if (product) parts.push(product);
+  if (lens.sphere != null) parts.push("Sphere " + lens.sphere + " D");
+  if (lens.cylinder != null) parts.push("Cylinder " + lens.cylinder + " D");
+  if (lens.axis != null) parts.push("Axis " + lens.axis + "°");
+  if (lens.add != null) parts.push("Add " + lens.add + " D");
+  if (lens.power != null) parts.push("Power " + lens.power + " D");
+  if (lens.prism && lens.prism.value != null) {
+    parts.push("Prism " + quantityText(lens.prism) + (lens.base ? " " + lens.base : ""));
+  }
+  if (lens.backCurve != null) parts.push("Base curve " + lens.backCurve);
+  if (lens.diameter != null) parts.push("Diameter " + lens.diameter);
+  if (lens.brand) parts.push("Brand " + lens.brand);
+  if (lens.color) parts.push("Color " + lens.color);
+  return parts.join(", ");
+}
+
+function renderVisionPrescriptions(search) {
+  var status = document.getElementById("vision-status");
+  var list = document.getElementById("vision-prescriptions");
+  if (search.failed) {
+    status.textContent = "We couldn't load vision prescriptions. Your other patient details are still available.";
+    renderCards(list, []);
+    return;
+  }
+
+  var entries = search.items.filter(function (item) {
+    return item.resourceType === "VisionPrescription" && item.status !== "entered-in-error" && item.status !== "cancelled";
+  }).map(function (item) {
+    var lenses = (item.dispense || []).map(visionLensDetails).filter(Boolean);
+    var date = formatDate(item.dateWritten);
+    var detail = lenses.concat([
+      date ? "Written " + date : "",
+      item.status ? "Status: " + item.status : ""
+    ]).filter(Boolean).join(" · ");
+    return {
+      resourceId: item.id ? "VisionPrescription/" + item.id : "",
+      group: "Vision prescriptions",
+      name: "Vision prescription",
+      detail: detail || "Lens details not recorded"
+    };
+  });
+  status.textContent = entries.length ? "Vision prescriptions on record" : "No vision prescriptions are recorded.";
   renderCards(list, entries);
 }
 
