@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>WellPocket | SMART Patient App</title>
-  <link rel="stylesheet" href="./assets/css/app.css?v=speech-fix-1">
+  <link rel="stylesheet" href="./assets/css/app.css?v=header-polish-1">
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
 
 </head>
@@ -68,13 +68,18 @@
     <section id="record" hidden aria-label="Patient record">
       <div class="record-header-shell">
       <header class="record-header">
+        <svg class="record-header-wave" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 62C85 8 145 76 231 32S347 7 400 20V80H0Z" fill="currentColor" opacity=".12" />
+          <path d="M0 72C94 31 153 78 238 44S351 25 400 35V80H0Z" fill="currentColor" opacity=".1" />
+          <path d="M0 75C87 49 156 79 241 57S351 40 400 49" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".28" />
+        </svg>
         <div class="record-brand">
           <span class="brand-well">Well</span><span class="brand-pocket">Pocket</span>
         </div>
         <div class="record-header-actions">
           <button id="record-menu-toggle" class="record-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="record-menu">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
             </svg>
             <span>Menu</span>
           </button>
@@ -155,10 +160,10 @@
       </div>
 
       <details class="record" aria-labelledby="patient-heading" open>
-        <summary id="patient-heading"><span class="summary-content"><span>About Me</span><svg class="section-icon section-icon-person" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <summary id="patient-heading"><span class="summary-content"><svg class="section-icon section-icon-person" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <circle cx="12" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2" />
               <path d="M5 20c.7-3.5 3.1-5.4 7-5.4s6.3 1.9 7 5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg></span></summary>
+            </svg><span>About Me</span></span></summary>
         <dl class="detail-grid">
           <div><dt>Gender</dt><dd id="patient-gender">Loading…</dd></div>
           <div><dt>Birth date</dt><dd id="patient-birth-date">Loading…</dd></div>
@@ -170,51 +175,51 @@
       </details>
 
       <details class="panel" aria-labelledby="flags-heading" open>
-        <summary id="flags-heading"><span class="summary-content"><span>Patient flags</span><svg class="section-icon section-icon-flag" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <summary id="flags-heading"><span class="summary-content"><svg class="section-icon section-icon-flag" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M5 21V4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
               <path d="M6 5c4-2.5 7 2.5 12 0v8c-5 2.5-8-2.5-12 0z" fill="#d9343a" stroke="#9e2028" stroke-width="1.5" stroke-linejoin="round" />
-            </svg></span></summary>
+            </svg><span>Patient flags</span></span></summary>
         <p id="flags-status" class="status" role="status" aria-live="polite">Loading flags…</p>
         <ul id="flags" class="cards"></ul>
       </details>
 
       <details class="panel" aria-labelledby="devices-heading" open>
-        <summary id="devices-heading"><span class="summary-content"><span>Mobility aids and devices</span><svg class="section-icon section-icon-mobility" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <summary id="devices-heading"><span class="summary-content"><svg class="section-icon section-icon-mobility" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <circle cx="9" cy="4.5" r="2" fill="none" stroke="currentColor" stroke-width="2" />
               <path d="M9 7v4.5h5l2 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               <path d="M9 11.5 6.5 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
               <circle cx="12" cy="17" r="5" fill="none" stroke="currentColor" stroke-width="2" />
-            </svg></span></summary>
+            </svg><span>Mobility aids and devices</span></span></summary>
         <p id="devices-status" class="status" role="status" aria-live="polite">Loading devices…</p>
         <ul id="devices" class="cards"></ul>
       </details>
 
       <details class="panel" aria-labelledby="detected-issues-heading" open>
-        <summary id="detected-issues-heading"><span class="summary-content"><span>Detected issues</span><svg class="section-icon section-icon-issue" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <summary id="detected-issues-heading"><span class="summary-content"><svg class="section-icon section-icon-issue" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M12 3.5 22 20H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
               <path d="M12 9v4.5m0 3v.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-            </svg></span></summary>
+            </svg><span>Detected issues</span></span></summary>
         <p id="detected-issues-status" class="status" role="status" aria-live="polite">Loading detected issues…</p>
         <ul id="detected-issues" class="cards"></ul>
       </details>
 
       <details class="panel" aria-labelledby="vision-heading" open>
-        <summary id="vision-heading"><span class="summary-content"><span>Vision prescriptions</span><svg class="section-icon section-icon-vision" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <summary id="vision-heading"><span class="summary-content"><svg class="section-icon section-icon-vision" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="9" width="8" height="7" rx="3" />
                 <rect x="13" y="9" width="8" height="7" rx="3" />
                 <path d="M11 11.5c.6-1 1.4-1 2 0M3 11 2 8.5M21 11l1-2.5" />
               </g>
-            </svg></span></summary>
+            </svg><span>Vision prescriptions</span></span></summary>
         <p id="vision-status" class="status" role="status" aria-live="polite">Loading vision prescriptions…</p>
         <ul id="vision-prescriptions" class="cards"></ul>
       </details>
 
       <details class="panel" aria-labelledby="precautions-heading" open>
-        <summary id="precautions-heading"><span class="summary-content"><span>Conditions and allergies</span><svg class="section-icon section-icon-health" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <summary id="precautions-heading"><span class="summary-content"><svg class="section-icon section-icon-health" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
               <path d="M12 7v10M7 12h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-            </svg></span></summary>
+            </svg><span>Conditions and allergies</span></span></summary>
         <p id="precautions-status" class="status" role="status" aria-live="polite">Loading conditions and allergies…</p>
         <h3>Conditions</h3>
         <ul id="conditions" class="cards"></ul>
@@ -223,12 +228,12 @@
       </details>
 
       <details class="panel" aria-labelledby="medications-heading" open>
-        <summary id="medications-heading"><span class="summary-content"><span>Active prescriptions</span><svg class="section-icon section-icon-medication" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <summary id="medications-heading"><span class="summary-content"><svg class="section-icon section-icon-medication" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <g transform="rotate(-35 12 12)">
                 <rect x="4.5" y="7.5" width="15" height="9" rx="4.5" fill="none" stroke="currentColor" stroke-width="2" />
                 <path d="M12 7.5v9" fill="none" stroke="currentColor" stroke-width="2" />
               </g>
-            </svg></span></summary>
+            </svg><span>Active prescriptions</span></span></summary>
         <p id="medications-status" class="status" role="status" aria-live="polite">Loading active prescriptions…</p>
         <ul id="medications" class="cards"></ul>
       </details>
