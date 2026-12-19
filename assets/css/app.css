@@ -1626,3 +1626,74 @@ dd {
     --collapsed-section-bg: #edf1fb;
   }
 }
+
+/* Selected text can be read aloud from the patient and PocketCard screens. */
+#text-to-speech-help {
+  margin: 0;
+}
+
+#record.speech-enabled {
+  padding-bottom: 7rem;
+}
+
+.speech-toolbar {
+  position: fixed;
+  z-index: 10;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid #187a77;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #172b3a;
+  box-shadow: 0 0.25rem 1rem rgb(15 40 60 / 18%);
+}
+
+.speech-toolbar[hidden] {
+  display: none;
+}
+
+.speech-toolbar p {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+
+.speech-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#record.high-contrast .speech-toolbar {
+  border: 2px solid #000;
+  background: #fff;
+  color: #000;
+}
+
+#record.large-text .speech-toolbar {
+  font-size: 1.2em;
+}
+
+@media (max-width: 38rem) {
+  #record.speech-enabled {
+    padding-bottom: 11rem;
+  }
+}
+
+@media print {
+  .speech-toolbar {
+    display: none;
+  }
+
+  #record.speech-enabled {
+    padding-bottom: 0;
+  }
+}
