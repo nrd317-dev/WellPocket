@@ -201,7 +201,7 @@ function loadRecord(client) {
         searchResources(client, "Condition", patientId),
         searchResources(client, "AllergyIntolerance", patientId),
         searchResources(client, "MedicationRequest", patientId),
-        searchResources(client, "Observation", patientId),
+        searchResources(client, "DetectedIssue", patientId),
         searchResources(client, "VisionPrescription", patientId)
       ]);
     })
@@ -210,7 +210,7 @@ function loadRecord(client) {
       renderFlags(groups[2]);
       renderPrecautions(groups[3], groups[4]);
       renderMedications(groups[5]);
-      renderObservations(groups[6]);
+      renderDetectedIssues(groups[6]);
       renderVisionPrescriptions(groups[7]);
     })
     .catch(function () {
@@ -481,68 +481,39 @@ function renderMedications(search) {
   renderCards(document.getElementById("medications"), entries);
 }
 // Shared display helpers.
-// Observations can contain a single result or several named components.
-function observationQuantity(quantity) {
-  if (!quantity || quantity.value == null) return "";
-  var unit = quantity.unit || quantity.code || "";
-  if (unit === "mm[Hg]") unit = "mmHg";
-  return [String(quantity.comparator || "") + String(quantity.value), unit].filter(Boolean).join(" ");
-}
-
-function observationValue(item) {
-  if (!item) return "";
-  if (item.valueQuantity) return observationQuantity(item.valueQuantity);
-  if (item.valueCodeableConcept) return codeText(item.valueCodeableConcept);
-  if (item.valueString != null) return String(item.valueString);
-  if (item.valueBoolean != null) return item.valueBoolean ? "Yes" : "No";
-  if (item.valueInteger != null) return String(item.valueInteger);
-  if (item.valueTime) return item.valueTime;
-  if (item.valueDateTime) return formatDate(item.valueDateTime);
-  if (item.valuePeriod) {
-    return [formatDate(item.valuePeriod.start), formatDate(item.valuePeriod.end)].filter(Boolean).join(" – ");
-  }
-  if (item.valueRange) {
-    return [observationQuantity(item.valueRange.low), observationQuantity(item.valueRange.high)].filter(Boolean).join(" – ");
-  }
-  if (item.valueRatio) {
-    return [observationQuantity(item.valueRatio.numerator), observationQuantity(item.valueRatio.denominator)].filter(Boolean).join(" / ");
-  }
-  return "";
-}
-
-function renderObservations(search) {
-  var status = document.getElementById("observations-status");
-  var list = document.getElementById("observations");
+// Detected issues describe clinical concerns recorded for the patient.
+function renderDetectedIssues(search) {
+  var status = document.getElementById("detected-issues-status");
+  var list = document.getElementById("detected-issues");
   if (search.failed) {
-    status.textContent = "We couldn't load observations. Your other patient details are still available.";
+    status.textContent = "We couldn't load detected issues. Your other patient details are still available.";
     renderCards(list, []);
     return;
   }
 
   var entries = search.items.filter(function (item) {
-    return item.resourceType === "Observation" && item.status !== "entered-in-error" && item.status !== "cancelled";
+    return item.resourceType === "DetectedIssue" && item.status !== "entered-in-error" && item.status !== "cancelled";
   }).map(function (item) {
-    var values = [];
-    var value = observationValue(item);
-    if (value) values.push(value);
-    (item.component || []).forEach(function (component) {
-      var result = observationValue(component);
-      var reason = codeText(component.dataAbsentReason);
-      var label = codeText(component.code) || "Component";
-      values.push(label + ": " + (result || reason || "Result not recorded"));
-    });
-    if (!values.length) values.push(codeText(item.dataAbsentReason) || "Result not recorded");
-    var date = formatDate(item.effectiveDateTime || (item.effectivePeriod && item.effectivePeriod.start) || item.issued);
-    var detail = [values.join(" · "), date, item.status ? "Status: " + item.status : ""].filter(Boolean).join(" · ");
+    var date = formatDate(item.identifiedDateTime || (item.identifiedPeriod && item.identifiedPeriod.start));
+    var actions = (item.mitigation || []).map(function (mitigation) {
+      return codeText(mitigation.action);
+    }).filter(Boolean);
+    var detail = [
+      item.severity ? "Severity: " + item.severity : "",
+      item.detail || "",
+      date ? "Identified " + date : "",
+      item.status ? "Status: " + item.status : "",
+      actions.length ? "Mitigation: " + actions.join(", ") : ""
+    ].filter(Boolean).join(" · ");
     return {
-      resourceId: item.id ? "Observation/" + item.id : "",
-      group: "Observations",
-      name: codeText(item.code) || "Observation",
+      resourceId: item.id ? "DetectedIssue/" + item.id : "",
+      group: "Detected issues",
+      name: codeText(item.code) || "Detected issue",
       detail: detail
     };
   });
 
-  status.textContent = entries.length ? "Observations on record" : "No observations are recorded.";
+  status.textContent = entries.length ? "Detected issues on record" : "No detected issues are recorded.";
   renderCards(list, entries);
 }
 
