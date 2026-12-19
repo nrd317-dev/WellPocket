@@ -734,6 +734,7 @@ function openPocketCardView(cardId) {
   var content = document.getElementById("pocketcard-view-items");
   heading.textContent = card.name || "PocketCard";
   content.textContent = "";
+  content.appendChild(createPocketCardSummary(card));
   var list = document.createElement("ul");
   list.className = "pocketcard-view-list";
 
@@ -772,13 +773,6 @@ function openPocketCardView(cardId) {
     list.appendChild(item);
   });
   if (list.children.length) content.appendChild(list);
-  if (!items.length) {
-    var empty = document.createElement("p");
-    empty.className = "empty";
-    empty.textContent = "No accommodations have been added to this PocketCard yet.";
-    content.appendChild(empty);
-  }
-
   document.getElementById("pocketcard-list-view").hidden = true;
   document.getElementById("pocketcard-editor").hidden = true;
   document.getElementById("pocketcard-view").hidden = false;
