@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>WellPocket | SMART Patient App</title>
-  <link rel="stylesheet" href="./assets/css/app.css?v=pocketcard-grid-1">
+  <link rel="stylesheet" href="./assets/css/app.css?v=vision-prescriptions-1">
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
 
 </head>
@@ -187,6 +187,27 @@
         <ul id="devices" class="cards"></ul>
       </details>
 
+      <details class="panel" aria-labelledby="observations-heading" open>
+        <summary id="observations-heading"><span class="summary-content"><span>Observations</span><svg class="section-icon section-icon-observation" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            </svg></span></summary>
+        <p id="observations-status" class="status" role="status" aria-live="polite">Loading observations…</p>
+        <ul id="observations" class="cards"></ul>
+      </details>
+
+      <details class="panel" aria-labelledby="vision-heading" open>
+        <summary id="vision-heading"><span class="summary-content"><span>Vision prescriptions</span><svg class="section-icon section-icon-vision" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="9" width="8" height="7" rx="3" />
+                <rect x="13" y="9" width="8" height="7" rx="3" />
+                <path d="M11 11.5c.6-1 1.4-1 2 0M3 11 2 8.5M21 11l1-2.5" />
+              </g>
+            </svg></span></summary>
+        <p id="vision-status" class="status" role="status" aria-live="polite">Loading vision prescriptions…</p>
+        <ul id="vision-prescriptions" class="cards"></ul>
+      </details>
+
       <details class="panel" aria-labelledby="precautions-heading" open>
         <summary id="precautions-heading"><span class="summary-content"><span>Conditions and allergies</span><svg class="section-icon section-icon-health" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
@@ -270,6 +291,6 @@
 
   <script defer src="./assets/js/vendor/qrcode.js"></script>
   <script defer src="./assets/js/pocketcard-share.js"></script>
-  <script defer src="./assets/js/app.js?v=pocketcard-qr-1"></script>
+  <script defer src="./assets/js/app.js?v=vision-prescriptions-1"></script>
 </body>
 </html>
