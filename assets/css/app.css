@@ -1697,28 +1697,3 @@ dd {
     padding-bottom: 0;
   }
 }
-
-/* Narrative summary at the top of saved and shared PocketCards. */
-.pocketcard-summary {
-  margin: 0 0 1rem;
-  padding: 1rem;
-  border: 1px solid #98cfc9;
-  border-radius: 0.75rem;
-  background: #f0f8f7;
-  overflow-wrap: anywhere;
-}
-
-.pocketcard-summary h3 {
-  margin: 0 0 0.5rem;
-}
-
-.pocketcard-summary p {
-  margin: 0;
-  line-height: 1.6;
-}
-
-#record.high-contrast .pocketcard-summary {
-  border: 2px solid #000;
-  background: #fff;
-  color: #000;
-}

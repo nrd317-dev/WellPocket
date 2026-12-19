@@ -13,6 +13,8 @@
   var selectedText = "";
   var speaking = false;
   var speechVersion = 0;
+  var activeUtterance = null;
+  var startTimer;
   var toolbarPointer = false;
   var pointerTimer;
 
@@ -27,7 +29,7 @@
     toggle.textContent = "Text to speech: " + (enabled ? "On" : "Off");
     toolbar.hidden = !enabled;
     record.classList.toggle("speech-enabled", enabled);
-    speakButton.disabled = !enabled || !selectedText;
+    speakButton.disabled = !enabled || !selectedText || speaking;
     stopButton.disabled = !speaking;
   }
 
@@ -67,7 +69,11 @@
 
   function stopSpeaking(message) {
     speechVersion += 1;
-    if (supported) window.speechSynthesis.cancel();
+    window.clearTimeout(startTimer);
+    if (supported && (speaking || window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+      window.speechSynthesis.cancel();
+    }
+    activeUtterance = null;
     speaking = false;
     if (message) status.textContent = message;
     updateControls();
@@ -86,32 +92,59 @@
   }
 
   function speakSelection() {
-    if (!enabled || !selectedText) return;
-    stopSpeaking();
-    var version = speechVersion;
+    if (!enabled || !selectedText || speaking) return;
+    // Start directly from the click. Cancelling an idle speech engine here can
+    // cause some browsers to discard the next utterance.
+    var version = ++speechVersion;
     var chunks = speechChunks(selectedText);
     speaking = true;
-    status.textContent = "Speaking selected text.";
+    status.textContent = "Starting speech…";
     updateControls();
+
+    function fail(message) {
+      if (version !== speechVersion) return;
+      stopSpeaking();
+      status.textContent = message;
+    }
 
     function speakNext() {
       if (version !== speechVersion) return;
+      window.clearTimeout(startTimer);
+      activeUtterance = null;
       if (!chunks.length) {
         speaking = false;
         status.textContent = "Finished speaking.";
         updateControls();
         return;
       }
-      var utterance = new SpeechSynthesisUtterance(chunks.shift());
+
+      var utterance = new window.SpeechSynthesisUtterance(chunks.shift());
+      activeUtterance = utterance;
       utterance.lang = document.documentElement.lang || "en";
-      utterance.onend = speakNext;
-      utterance.onerror = function () {
+      utterance.onstart = function () {
         if (version !== speechVersion) return;
-        speaking = false;
-        status.textContent = "Speech could not be played in this browser.";
-        updateControls();
+        window.clearTimeout(startTimer);
+        status.textContent = "Speaking selected text.";
       };
-      window.speechSynthesis.speak(utterance);
+      utterance.onend = speakNext;
+      utterance.onerror = function (event) {
+        if (version !== speechVersion) return;
+        var reason = event.error === "not-allowed"
+          ? "The browser did not allow speech. Choose Speak selection again."
+          : event.error === "voice-unavailable" || event.error === "language-unavailable"
+            ? "No suitable speech voice is available on this device."
+            : "Speech could not be played. Check your device's speech output and try again.";
+        fail(reason);
+      };
+      startTimer = window.setTimeout(function () {
+        fail("Speech did not start. Check your device's speech output and try again.");
+      }, 8000);
+      try {
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        window.speechSynthesis.speak(utterance);
+      } catch (error) {
+        fail("Speech could not be started in this browser.");
+      }
     }
 
     speakNext();
@@ -139,6 +172,8 @@
 
   document.addEventListener("selectionchange", readSelection);
   document.addEventListener("select", readSelection, true);
+  document.addEventListener("pointerup", function () { window.setTimeout(readSelection, 0); });
+  document.addEventListener("keyup", function () { window.setTimeout(readSelection, 0); });
   document.addEventListener("input", function () {
     if (enabled && !toolbar.contains(document.activeElement)) readSelection();
   });
