@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>WellPocket | SMART Patient App</title>
-  <link rel="stylesheet" href="./assets/css/app.css?v=detected-issues-1">
+  <link rel="stylesheet" href="./assets/css/app.css?v=pocketcard-summary-1">
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
 
 </head>
@@ -129,7 +129,9 @@
         <div class="accessibility-toggles" role="group" aria-label="Accessibility display settings">
           <button id="high-contrast-toggle" type="button" aria-pressed="false">High contrast: Off</button>
           <button id="large-text-toggle" type="button" aria-pressed="false">Large text: Off</button>
+          <button id="text-to-speech-toggle" type="button" aria-pressed="false" aria-describedby="text-to-speech-help">Text to speech: Off</button>
         </div>
+        <p id="text-to-speech-help" class="status">Turn this on to select text on the page and speak it aloud using your browser’s speech service.</p>
         <div class="zoom-controls" role="group" aria-label="Zoom controls">
           <span class="zoom-label">Zoom</span>
           <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
@@ -286,11 +288,19 @@
           <button id="pocketcard-cancel-editor" class="btn-health" type="button">Cancel</button>
         </div>
       </section>
+      <aside id="speech-toolbar" class="speech-toolbar" aria-label="Text to speech" hidden>
+        <p id="speech-status" role="status" aria-live="polite">Select text on the page, then choose Speak selection.</p>
+        <div class="speech-actions">
+          <button id="speak-selection" class="btn-health" type="button" disabled>Speak selection</button>
+          <button id="stop-speech" class="btn-health" type="button" disabled>Stop</button>
+        </div>
+      </aside>
     </section>
   </main>
 
   <script defer src="./assets/js/vendor/qrcode.js"></script>
-  <script defer src="./assets/js/pocketcard-share.js"></script>
-  <script defer src="./assets/js/app.js?v=detected-issues-1"></script>
+  <script defer src="./assets/js/pocketcard-share.js?v=pocketcard-summary-1"></script>
+  <script defer src="./assets/js/app.js?v=pocketcard-summary-1"></script>
+  <script defer src="./assets/js/text-to-speech.js"></script>
 </body>
 </html>
