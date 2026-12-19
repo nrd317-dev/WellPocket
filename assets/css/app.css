@@ -1589,21 +1589,21 @@ dd {
   }
 }
 
-/* Observations use an amber accent in the patient record. */
-.section-icon-observation {
+/* Detected issues use an amber accent in the patient record. */
+.section-icon-issue {
   color: #94601c;
 }
 
-#record > details[aria-labelledby="observations-heading"] {
+#record > details[aria-labelledby="detected-issues-heading"] {
   border-color: #94601c;
 }
 
-#record.high-contrast > details[aria-labelledby="observations-heading"] {
+#record.high-contrast > details[aria-labelledby="detected-issues-heading"] {
   border-color: #000;
 }
 
 @media screen {
-  #record > details[aria-labelledby="observations-heading"] {
+  #record > details[aria-labelledby="detected-issues-heading"] {
     --collapsed-section-bg: #fff2df;
   }
 }
