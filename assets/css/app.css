@@ -1607,3 +1607,22 @@ dd {
     --collapsed-section-bg: #fff2df;
   }
 }
+
+/* Vision prescriptions share the standard section icon size. */
+.section-icon-vision {
+  color: #4264a0;
+}
+
+#record > details[aria-labelledby="vision-heading"] {
+  border-color: #4264a0;
+}
+
+#record.high-contrast > details[aria-labelledby="vision-heading"] {
+  border-color: #000;
+}
+
+@media screen {
+  #record > details[aria-labelledby="vision-heading"] {
+    --collapsed-section-bg: #edf1fb;
+  }
+}
