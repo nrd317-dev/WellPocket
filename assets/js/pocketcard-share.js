@@ -116,7 +116,7 @@ function renderSharedPocketCard() {
 document.addEventListener("DOMContentLoaded", renderSharedPocketCard);
 window.addEventListener("hashchange", renderSharedPocketCard);
 
-// Build the same summary for saved cards and cards opened from a QR code.
+// Build a short, local summary for saved cards and QR-shared cards.
 function createPocketCardSummary(card) {
   var section = document.createElement("section");
   section.className = "pocketcard-summary";
@@ -125,56 +125,59 @@ function createPocketCardSummary(card) {
   heading.textContent = "PocketCard summary";
   section.appendChild(heading);
 
-  var grid = document.createElement("div");
-  grid.className = "pocketcard-summary-grid";
+  function joinPhrases(values) {
+    if (values.length < 2) return values[0] || "";
+    if (values.length === 2) return values.join(" and ");
+    return values.slice(0, -1).join(", ") + ", and " + values[values.length - 1];
+  }
+
+  function inlineText(value) {
+    return typeof value === "string" ? value.replace(/\s+/g, " ").trim().replace(/[.!?]+$/, "") : "";
+  }
+
+  var descriptions = {
+    "Patient flags": "patient flags including ",
+    "Mobility aids and devices": "mobility aids and devices including ",
+    "Conditions": "recorded conditions including ",
+    "Allergies": "recorded allergies including ",
+    "Active prescriptions": "active prescriptions for ",
+    "Detected issues": "detected issues including ",
+    "Vision prescriptions": "vision prescriptions including "
+  };
   var groups = new Map();
+  var recordedDetails = [];
   var items = Array.isArray(card.items) ? card.items : [];
   items.forEach(function (entry) {
     if (!entry) return;
-    var group = entry.group || "Accommodations";
+    var group = inlineText(entry.group) || "Accommodations";
+    var name = inlineText(entry.name) || "Accommodation";
     if (!groups.has(group)) groups.set(group, []);
-    groups.get(group).push(entry);
+    groups.get(group).push(name);
+    var detail = inlineText(entry.detail).replace(/\s*·\s*/g, ", ");
+    if (detail) recordedDetails.push("for " + name + ", the record notes " + detail);
   });
 
-  if (typeof card.details === "string" && card.details.trim()) {
-    var details = document.createElement("div");
-    details.className = "pocketcard-summary-details";
-    var label = document.createElement("h4");
-    label.textContent = "Additional details";
-    var text = document.createElement("p");
-    text.textContent = card.details;
-    details.appendChild(label);
-    details.appendChild(text);
-    section.appendChild(details);
-  }
-
-  groups.forEach(function (entries, group) {
-    var block = document.createElement("div");
-    var label = document.createElement("h4");
-    label.textContent = group;
-    var list = document.createElement("ul");
-    entries.forEach(function (entry) {
-      var item = document.createElement("li");
-      var name = document.createElement("strong");
-      name.textContent = entry.name || "Accommodation";
-      item.appendChild(name);
-      if (entry.detail) {
-        var detail = document.createElement("span");
-        detail.className = "pocketcard-summary-detail";
-        detail.textContent = entry.detail;
-        item.appendChild(detail);
-      }
-      list.appendChild(item);
-    });
-    block.appendChild(label);
-    block.appendChild(list);
-    grid.appendChild(block);
+  var topics = [];
+  groups.forEach(function (names, group) {
+    var prefix = Object.prototype.hasOwnProperty.call(descriptions, group)
+      ? descriptions[group] : group.toLowerCase() + " including ";
+    topics.push(prefix + joinPhrases(names));
   });
-  if (groups.size) section.appendChild(grid);
-  if (!groups.size && !(typeof card.details === "string" && card.details.trim())) {
-    var empty = document.createElement("p");
-    empty.textContent = "No accommodations or additional details recorded.";
-    section.appendChild(empty);
+
+  var sentences = [];
+  if (topics.length) sentences.push("This PocketCard brings together " + joinPhrases(topics) + ".");
+  var notes = inlineText(card.details);
+  if (recordedDetails.length) {
+    var detailSentence = joinPhrases(recordedDetails);
+    if (notes) detailSentence += ", and the card adds the note “" + notes + "”";
+    sentences.push(detailSentence.charAt(0).toUpperCase() + detailSentence.slice(1) + ".");
+  } else if (notes) {
+    sentences.push("The card’s additional notes say “" + notes + "”.");
   }
+  if (!sentences.length) sentences.push("This PocketCard has no selected records or additional notes yet.");
+
+  var paragraph = document.createElement("p");
+  paragraph.textContent = sentences.join(" ");
+  section.appendChild(paragraph);
   return section;
 }
