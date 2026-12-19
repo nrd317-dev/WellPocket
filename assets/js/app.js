@@ -57,6 +57,42 @@ pocketCardButton.addEventListener("click", function () {
   openPocketCardScreen();
 });
 
+// Set the initial state after data loads. Keep errors visible and respect
+// any section the patient has already opened or closed.
+function setInitialSectionState(headingId, hasInformation) {
+  var heading = document.getElementById(headingId);
+  if (!heading) return;
+  var section = heading.parentElement;
+  if (section.dataset.userToggled === "true") return;
+  section.open = !!hasInformation;
+}
+
+function applyPatientSectionDefault() {
+  var fields = ["patient-gender", "patient-birth-date", "patient-age",
+    "emergency-contact", "preferred-contact", "preferred-language"];
+  var hasInformation = fields.some(function (id) {
+    var value = document.getElementById(id).textContent.trim();
+    return value && value !== "Not recorded";
+  });
+  setInitialSectionState("patient-heading", hasInformation);
+  updateSectionToggleLabel();
+}
+
+function applyResourceSectionDefaults(groups, hasPrecautions) {
+  function hasCards(id) {
+    var list = document.getElementById(id);
+    return !!(list && list._pocketEntries && list._pocketEntries.length);
+  }
+
+  setInitialSectionState("devices-heading", groups[0].failed || groups[1].failed || hasCards("devices"));
+  setInitialSectionState("flags-heading", groups[2].failed || hasCards("flags"));
+  setInitialSectionState("precautions-heading", groups[3].failed || groups[4].failed || hasPrecautions);
+  setInitialSectionState("medications-heading", groups[5].failed || hasCards("medications"));
+  setInitialSectionState("detected-issues-heading", groups[6].failed || hasCards("detected-issues"));
+  setInitialSectionState("vision-heading", groups[7].failed || hasCards("vision-prescriptions"));
+  updateSectionToggleLabel();
+}
+
 // Let patients collapse or reopen all record sections together.
 var sectionToggle = document.getElementById("toggle-record-sections");
 var sectionToggleLabel = document.getElementById("section-toggle-label");
@@ -72,12 +108,16 @@ function updateSectionToggleLabel() {
 sectionToggle.addEventListener("click", function () {
   var shouldExpand = recordSections.some(function (section) { return !section.open; });
   recordSections.forEach(function (section) {
+    section.dataset.userToggled = "true";
     section.open = shouldExpand;
   });
   updateSectionToggleLabel();
 });
 
 recordSections.forEach(function (section) {
+  section.querySelector("summary").addEventListener("click", function () {
+    section.dataset.userToggled = "true";
+  });
   section.addEventListener("toggle", updateSectionToggleLabel);
 });
 updateSectionToggleLabel();
@@ -193,6 +233,7 @@ function loadRecord(client) {
   return client.patient.read()
     .then(function (patient) {
       renderPatient(patient);
+      applyPatientSectionDefault();
 
       return Promise.all([
         searchResources(client, "DeviceUseStatement", patientId),
@@ -208,10 +249,11 @@ function loadRecord(client) {
     .then(function (groups) {
       renderDevices(groups[0], groups[1]);
       renderFlags(groups[2]);
-      renderPrecautions(groups[3], groups[4]);
+      var hasPrecautions = renderPrecautions(groups[3], groups[4]);
       renderMedications(groups[5]);
       renderDetectedIssues(groups[6]);
       renderVisionPrescriptions(groups[7]);
+      applyResourceSectionDefaults(groups, hasPrecautions);
     })
     .catch(function () {
       ["patient-name", "patient-gender", "patient-birth-date", "patient-age", "emergency-contact", "preferred-contact", "preferred-language"].forEach(function (id) {
@@ -445,12 +487,14 @@ function renderPrecautions(conditions, allergies) {
       var detail = [item.criticality ? "Criticality: " + item.criticality : "", codeText(item.clinicalStatus), reaction, noteText(item.note)].filter(Boolean).join(" · ");
       return { resourceId: item.id ? "AllergyIntolerance/" + item.id : "", group: "Allergies", name: codeText(item.code) || "Allergy or intolerance", detail: detail };
     });
+  var hasPrecautions = conditionItems.length > 0 || allergyItems.length > 0;
   if (conditions.failed) conditionItems = [{ name: "Conditions could not be loaded", detail: "Please try again later." }];
   if (allergies.failed) allergyItems = [{ name: "Allergies could not be loaded", detail: "Please try again later." }];
   if (!conditions.failed && !conditionItems.length) conditionItems = [{ name: "No active conditions recorded", detail: "" }];
   if (!allergies.failed && !allergyItems.length) allergyItems = [{ name: "No active allergies recorded", detail: "" }];
   renderCards(document.getElementById("conditions"), conditionItems);
   renderCards(document.getElementById("allergies"), allergyItems);
+  return hasPrecautions;
 }
 function noteText(notes) {
   return (Array.isArray(notes) ? notes : []).map(function (note) { return note && note.text; }).filter(Boolean).join("; ");
