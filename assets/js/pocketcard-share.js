@@ -72,6 +72,12 @@ function renderSharedPocketCard() {
   status.textContent = "Opening PocketCard…";
   PocketCardShare.readLink(window.location.hash).then(function (card) {
     heading.textContent = card.n;
+    content.appendChild(createPocketCardSummary({
+      details: card.d,
+      items: card.a.filter(Array.isArray).map(function (entry) {
+        return { group: entry[0], name: entry[1], detail: entry[2] };
+      })
+    }));
     var list = document.createElement("ul");
     list.className = "pocketcard-view-list";
     function addBubble(group, name, detail, isDetails) {
@@ -101,8 +107,7 @@ function renderSharedPocketCard() {
       addBubble(entry[0] || "Accommodation", entry[1] || "Accommodation", entry[2] || "", false);
     });
     if (list.children.length) content.appendChild(list);
-    else status.textContent = "This PocketCard has no accommodations or additional details.";
-    if (list.children.length) status.textContent = "";
+    status.textContent = "";
   }).catch(function () {
     status.textContent = "This PocketCard couldn't be opened. Scan the code again or try an updated browser.";
   });
@@ -110,3 +115,66 @@ function renderSharedPocketCard() {
 
 document.addEventListener("DOMContentLoaded", renderSharedPocketCard);
 window.addEventListener("hashchange", renderSharedPocketCard);
+
+// Build the same summary for saved cards and cards opened from a QR code.
+function createPocketCardSummary(card) {
+  var section = document.createElement("section");
+  section.className = "pocketcard-summary";
+  section.setAttribute("aria-label", "PocketCard summary");
+  var heading = document.createElement("h3");
+  heading.textContent = "PocketCard summary";
+  section.appendChild(heading);
+
+  var grid = document.createElement("div");
+  grid.className = "pocketcard-summary-grid";
+  var groups = new Map();
+  var items = Array.isArray(card.items) ? card.items : [];
+  items.forEach(function (entry) {
+    if (!entry) return;
+    var group = entry.group || "Accommodations";
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push(entry);
+  });
+
+  if (typeof card.details === "string" && card.details.trim()) {
+    var details = document.createElement("div");
+    details.className = "pocketcard-summary-details";
+    var label = document.createElement("h4");
+    label.textContent = "Additional details";
+    var text = document.createElement("p");
+    text.textContent = card.details;
+    details.appendChild(label);
+    details.appendChild(text);
+    section.appendChild(details);
+  }
+
+  groups.forEach(function (entries, group) {
+    var block = document.createElement("div");
+    var label = document.createElement("h4");
+    label.textContent = group;
+    var list = document.createElement("ul");
+    entries.forEach(function (entry) {
+      var item = document.createElement("li");
+      var name = document.createElement("strong");
+      name.textContent = entry.name || "Accommodation";
+      item.appendChild(name);
+      if (entry.detail) {
+        var detail = document.createElement("span");
+        detail.className = "pocketcard-summary-detail";
+        detail.textContent = entry.detail;
+        item.appendChild(detail);
+      }
+      list.appendChild(item);
+    });
+    block.appendChild(label);
+    block.appendChild(list);
+    grid.appendChild(block);
+  });
+  if (groups.size) section.appendChild(grid);
+  if (!groups.size && !(typeof card.details === "string" && card.details.trim())) {
+    var empty = document.createElement("p");
+    empty.textContent = "No accommodations or additional details recorded.";
+    section.appendChild(empty);
+  }
+  return section;
+}
