@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>WellPocket | SMART Patient App</title>
-  <link rel="stylesheet" href="./assets/css/app.css?v=vision-prescriptions-1">
+  <link rel="stylesheet" href="./assets/css/app.css?v=detected-issues-1">
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
 
 </head>
@@ -187,13 +187,13 @@
         <ul id="devices" class="cards"></ul>
       </details>
 
-      <details class="panel" aria-labelledby="observations-heading" open>
-        <summary id="observations-heading"><span class="summary-content"><span>Observations</span><svg class="section-icon section-icon-observation" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2" />
-              <path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+      <details class="panel" aria-labelledby="detected-issues-heading" open>
+        <summary id="detected-issues-heading"><span class="summary-content"><span>Detected issues</span><svg class="section-icon section-icon-issue" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 3.5 22 20H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              <path d="M12 9v4.5m0 3v.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
             </svg></span></summary>
-        <p id="observations-status" class="status" role="status" aria-live="polite">Loading observations…</p>
-        <ul id="observations" class="cards"></ul>
+        <p id="detected-issues-status" class="status" role="status" aria-live="polite">Loading detected issues…</p>
+        <ul id="detected-issues" class="cards"></ul>
       </details>
 
       <details class="panel" aria-labelledby="vision-heading" open>
@@ -291,6 +291,6 @@
 
   <script defer src="./assets/js/vendor/qrcode.js"></script>
   <script defer src="./assets/js/pocketcard-share.js"></script>
-  <script defer src="./assets/js/app.js?v=vision-prescriptions-1"></script>
+  <script defer src="./assets/js/app.js?v=detected-issues-1"></script>
 </body>
 </html>
