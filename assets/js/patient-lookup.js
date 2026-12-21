@@ -1,11 +1,12 @@
-// Browse the SMART Health IT R4 sandbox's synthetic Patient records.
+// Search the SMART Health IT sandbox and select a synthetic patient.
 (function () {
   var endpoint = "https://r4.smarthealthit.org/Patient";
   var form = document.getElementById("patient-search");
   var nameInput = document.getElementById("patient-search-name");
-  var results = document.getElementById("lookup-results");
+  var select = document.getElementById("lookup-patient");
   var status = document.getElementById("lookup-status");
   var more = document.getElementById("lookup-more");
+  var continueButton = document.getElementById("lookup-continue");
   var nextUrl = "";
   var total = null;
   var seen = new Set();
@@ -21,20 +22,10 @@
   function addPatient(patient) {
     if (!patient.id || seen.has(patient.id)) return;
     seen.add(patient.id);
-    var item = document.createElement("li");
-    var button = document.createElement("button");
-    var name = document.createElement("strong");
-    var details = document.createElement("span");
-    button.type = "button";
-    name.textContent = patientName(patient);
-    details.textContent = patient.birthDate ? "Born " + patient.birthDate : "Birth date not recorded";
-    button.appendChild(name);
-    button.appendChild(details);
-    button.addEventListener("click", function () {
-      signInAs(patient.id);
-    });
-    item.appendChild(button);
-    results.appendChild(item);
+    var option = document.createElement("option");
+    option.value = patient.id;
+    option.textContent = patientName(patient) + (patient.birthDate ? " · Born " + patient.birthDate : "");
+    select.appendChild(option);
   }
 
   async function loadPage(url, request) {
@@ -52,6 +43,7 @@
       if (typeof bundle.total === "number") total = bundle.total;
       var next = (bundle.link || []).filter(function (link) { return link.relation === "next"; })[0];
       nextUrl = next && next.url ? new URL(next.url, response.url || url).href : "";
+      select.disabled = !seen.size;
       status.textContent = seen.size
         ? "Showing " + seen.size + (total == null ? "" : " of " + total) + " synthetic patients."
         : "No matching synthetic patients were returned.";
@@ -59,7 +51,7 @@
       more.hidden = !nextUrl;
     } catch (error) {
       if (request !== controller || error.name === "AbortError") return;
-      status.textContent = "The sandbox patient lookup could not be loaded. Try again or open the sandbox patient browser.";
+      status.textContent = "The sandbox lookup could not be loaded. Try again or open the sandbox patient browser.";
       more.textContent = "Retry lookup";
       more.hidden = false;
     } finally {
@@ -72,7 +64,13 @@
     controller = new AbortController();
     seen = new Set();
     total = null;
-    results.textContent = "";
+    select.textContent = "";
+    var placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Choose a patient";
+    select.appendChild(placeholder);
+    select.disabled = true;
+    continueButton.disabled = true;
     var url = new URL(endpoint);
     url.searchParams.set("_count", "50");
     var name = nameInput.value.trim();
@@ -85,6 +83,12 @@
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     search();
+  });
+  select.addEventListener("change", function () {
+    continueButton.disabled = !select.value;
+  });
+  continueButton.addEventListener("click", function () {
+    if (select.value) signInAs(select.value);
   });
   more.addEventListener("click", function () {
     if (nextUrl && controller) loadPage(nextUrl, controller);
