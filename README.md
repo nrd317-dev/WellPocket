@@ -68,7 +68,6 @@ How WellPocket uses the responses
 - PocketCards — Allows patients to select eligible records and bundle them into cards for different care settings.
 - Missing information — Displays messages when records are unavailable or requests fail.
 - Display settings — Supports high contrast, large text and zoom.
-Each search requests up to 100 entries. The current implementation does not retrieve subsequent pages of results.
 
 ## Requirement 3: SMART workflow and settings
 
@@ -86,7 +85,11 @@ The app uses the JavaScript `fhirclient` SDK version 3.0.1. Reviewers using the 
 
 ## Requirement 4: Accurate and understandable information
 
-The app groups information under labeled sections with icons and provides large text, zoom, and high contrast options. Missing fields may be shown as **Not recorded**. Empty results are described as no active records recorded; failed requests have separate messages where possible. These messages describe the data returned by the sandbox, not a guarantee that a patient has no relevant condition or allergy. Searches request up to 100 entries per resource type, so larger records may be incomplete.
+**How is information presented to the intended user?** The app groups information under labeled sections with icons and provides large text, zoom, and high contrast options.
+
+**What happens when information is missing or unavailable?** Missing fields may be shown as **Not recorded**. Empty results are described as no active records recorded; failed requests have separate messages where possible.
+
+**What are some limitations?** These messages describe the data returned by the sandbox, not a guarantee that a patient has no relevant condition or allergy. Searches request up to 100 entries per resource type, so larger records may be incomplete.
 
 ## Requirement 5: Responsible development
 
