@@ -30,7 +30,7 @@
 }
 
 .lookup-links .btn-signin {
-  width: auto;
+  width: min(100%, 26rem);
   margin: 0;
   border: 0;
   font-family: inherit;
@@ -51,16 +51,4 @@
 .lookup-panel a:focus-visible {
   outline: 3px solid #075985;
   outline-offset: 2px;
-}
-
-@media (max-width: 34rem) {
-  .lookup-links {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .lookup-links .btn-health,
-  .lookup-links .btn-signin {
-    width: 100%;
-  }
 }
