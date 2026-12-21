@@ -47,19 +47,28 @@ The starter patient viewer provided a foundation for displaying a SMART patient 
 
 ## Requirement 2: FHIR data retrieval and use
 
-The chart maps the SMART Health IT R4 sandbox data to the code in [assets/js/app.js](assets/js/app.js). After reading the selected patient, the app searches each related resource with `?patient=<patient ID>&_count=100` using `searchResources` and `client.request`.
+WellPocket connects to the SMART Health IT R4 sandbox and displays information associated with the selected patient.
+Sandbox: https://launch.smarthealthit.org/v/r4/sim/.../fhir
 
-| Sandbox | FHIR resource | Code in `assets/js/app.js` | Relationship and use |
-| --- | --- | --- | --- |
-| SMART Health IT R4 | `Patient` | `loadRecord`, `client.patient.read()`, `renderPatient` | Supplies the selected patient ID for the searches. Displays the name, birth date, age, gender, contact details and preferred language when available. |
-| SMART Health IT R4 | `Flag` | `searchResources`, `renderFlags` | Searches by patient ID. Displays active flags with their category and period when available. |
-| SMART Health IT R4 | `DeviceUseStatement` | `searchResources`, `renderDevices` | Searches by patient ID. Links active use statements to devices through the device reference and displays the aid or device in use. |
-| SMART Health IT R4 | `Device` | `searchResources`, `renderDevices` | Searches by patient ID. Supplies device names and types for the linked use statements and displays other active devices, avoiding duplicate names. |
-| SMART Health IT R4 | `Condition` | `searchResources`, `renderPrecautions` | Searches by patient ID. Displays conditions with active, recurrence or relapse clinical status, along with available notes. |
-| SMART Health IT R4 | `AllergyIntolerance` | `searchResources`, `renderPrecautions` | Searches by patient ID. Displays active allergies with available criticality, reactions and notes. |
-| SMART Health IT R4 | `MedicationRequest` | `searchResources`, `renderMedications` | Searches by patient ID. Displays active prescriptions with available dosage instructions and prescription dates. |
+| FHIR resource | Requests Code | Relationship and Use |
+| --- | --- | --- |
+| `Patient` | 	Patient/<patientId> | Retrieves the selected patient's information. Displays their name, gender, birth date, age, contact information and preferred language. The patient ID connects the remaining requests to this patient. |
+| `Flag` | Flag?patient=<patientId>&_count=100 | Retrieves flags associated with the patient. Displays active flags, their categories and recorded periods. |
+| `DeviceUseStatement` | DeviceUseStatement?patient=<patientId>&_count=100 | Retrieves statements describing devices used by the patient. Links each active use statement to its corresponding Device resource. |
+| `Device` | Device?patient=<patientId>&_count=100 `renderDevices(groups[0], groups[1])` | Retrieves patient-associated devices. Matches device references to device names and types to display mobility aids and devices. |
+| `Condition` | Condition?patient=<patientId>&_count=100 | Retrieves conditions associated with the patient. Displays conditions with active, recurrence or relapse clinical status and available notes. |
+| `AllergyIntolerance` | AllergyIntolerance?patient=<patientId>&_count=100 | Retrieves the patient's allergy records. Displays active allergies, reactions, criticality and available notes alongside conditions. |
+| `MedicationRequest` | MedicationRequest?patient=<patientId>&_count=100 | Retrieves medication requests associated with the patient. Displays active prescriptions, dosage instructions and prescription dates. |
+| `DetectedIssue` | DetectedIssue?patient=<patientId>&_count=100 | Retrieves clinical concerns associated with the patient. Displays issue descriptions, severity, status, dates and mitigation actions when available. |
+| `VisionPrescription` | VisionPrescription?patient=<patientId>&_count=100 | Retrieves the patient's vision prescriptions. Displays available lens specifications, eye, sphere, cylinder, axis and prescription date. |
 
-The app distinguishes failed searches from searches with no active results where possible. Selected entries can be added to a PocketCard. Each search requests up to 100 entries, and the app does not follow additional result pages.
+How WellPocket uses the responses
+- Patient record — Displays information in labeled, collapsible sections.
+- Resource relationships — Uses the selected patient ID to retrieve related records and matches device references to device information.
+- PocketCards — Allows patients to select eligible records and bundle them into cards for different care settings.
+- Missing information — Displays messages when records are unavailable or requests fail.
+- Display settings — Supports high contrast, large text and zoom.
+Each search requests up to 100 entries. The current implementation does not retrieve subsequent pages of results.
 
 ## Requirement 3: SMART workflow and settings
 
