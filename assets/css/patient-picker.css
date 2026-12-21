@@ -1,0 +1,66 @@
+.lookup-panel {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.lookup-panel .brand-header {
+  margin-bottom: 1.5rem;
+}
+
+.lookup-panel h1 {
+  margin-bottom: 0.5rem;
+}
+
+.lookup-intro {
+  margin: 0 0 1.25rem;
+  color: #466070;
+  text-align: center;
+}
+
+.lookup-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.lookup-links .btn-health {
+  width: auto;
+  margin: 0;
+}
+
+.lookup-links .btn-signin {
+  width: auto;
+  margin: 0;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.lookup-links a {
+  color: #126f6d;
+  font-weight: 600;
+}
+
+.lookup-panel .status {
+  min-height: 1.5em;
+}
+
+.lookup-panel button:focus-visible,
+.lookup-panel a:focus-visible {
+  outline: 3px solid #075985;
+  outline-offset: 2px;
+}
+
+@media (max-width: 34rem) {
+  .lookup-links {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .lookup-links .btn-health,
+  .lookup-links .btn-signin {
+    width: 100%;
+  }
+}
