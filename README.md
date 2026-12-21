@@ -52,15 +52,15 @@ Sandbox: https://launch.smarthealthit.org/v/r4/sim/.../fhir
 
 | FHIR resource | Requests Code | Relationship and Use |
 | --- | --- | --- |
-| `Patient` | 	Patient/<patientId> | Retrieves the selected patient's information. Displays their name, gender, birth date, age, contact information and preferred language. The patient ID connects the remaining requests to this patient. |
-| `Flag` | Flag?patient=<patientId>&_count=100 | Retrieves flags associated with the patient. Displays active flags, their categories and recorded periods. |
-| `DeviceUseStatement` | DeviceUseStatement?patient=<patientId>&_count=100 | Retrieves statements describing devices used by the patient. Links each active use statement to its corresponding Device resource. |
-| `Device` | Device?patient=<patientId>&_count=100 `renderDevices(groups[0], groups[1])` | Retrieves patient-associated devices. Matches device references to device names and types to display mobility aids and devices. |
-| `Condition` | Condition?patient=<patientId>&_count=100 | Retrieves conditions associated with the patient. Displays conditions with active, recurrence or relapse clinical status and available notes. |
-| `AllergyIntolerance` | AllergyIntolerance?patient=<patientId>&_count=100 | Retrieves the patient's allergy records. Displays active allergies, reactions, criticality and available notes alongside conditions. |
-| `MedicationRequest` | MedicationRequest?patient=<patientId>&_count=100 | Retrieves medication requests associated with the patient. Displays active prescriptions, dosage instructions and prescription dates. |
-| `DetectedIssue` | DetectedIssue?patient=<patientId>&_count=100 | Retrieves clinical concerns associated with the patient. Displays issue descriptions, severity, status, dates and mitigation actions when available. |
-| `VisionPrescription` | VisionPrescription?patient=<patientId>&_count=100 | Retrieves the patient's vision prescriptions. Displays available lens specifications, eye, sphere, cylinder, axis and prescription date. |
+| `Patient` | 	'Patient/<patientId>' | Retrieves the selected patient's information. Displays their name, gender, birth date, age, contact information and preferred language. The patient ID connects the remaining requests to this patient. |
+| `Flag` | 'Flag?patient=<patientId>&_count=100' | Retrieves flags associated with the patient. Displays active flags, their categories and recorded periods. |
+| `DeviceUseStatement` | 'DeviceUseStatement?patient=<patientId>&_count=100' | Retrieves statements describing devices used by the patient. Links each active use statement to its corresponding Device resource. |
+| `Device` | 'Device?patient=<patientId>&_count=100' | Retrieves patient-associated devices. Matches device references to device names and types to display mobility aids and devices. |
+| `Condition` | 'Condition?patient=<patientId>&_count=100' | Retrieves conditions associated with the patient. Displays conditions with active, recurrence or relapse clinical status and available notes. |
+| `AllergyIntolerance` | 'AllergyIntolerance?patient=<patientId>&_count=100' | Retrieves the patient's allergy records. Displays active allergies, reactions, criticality and available notes alongside conditions. |
+| `MedicationRequest` | 'MedicationRequest?patient=<patientId>&_count=100' | Retrieves medication requests associated with the patient. Displays active prescriptions, dosage instructions and prescription dates. |
+| `DetectedIssue` | 'DetectedIssue?patient=<patientId>&_count=100' | Retrieves clinical concerns associated with the patient. Displays issue descriptions, severity, status, dates and mitigation actions when available. |
+| `VisionPrescription` | 'VisionPrescription?patient=<patientId>&_count=100' | Retrieves the patient's vision prescriptions. Displays available lens specifications, eye, sphere, cylinder, axis and prescription date. |
 
 How WellPocket uses the responses
 - Patient record — Displays information in labeled, collapsible sections.
