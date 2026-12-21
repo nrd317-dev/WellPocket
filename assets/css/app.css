@@ -1811,3 +1811,23 @@ dd {
     display: none;
   }
 }
+
+/* Keep Patient Lookup directly below the sign-in button. */
+.signin-options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: min(100%, 26rem);
+}
+
+.patient-lookup-link {
+  color: #116d68;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.patient-lookup-link:focus-visible {
+  outline: 3px solid #075985;
+  outline-offset: 3px;
+}
