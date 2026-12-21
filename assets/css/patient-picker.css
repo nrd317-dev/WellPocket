@@ -47,6 +47,11 @@
   min-height: 1.5em;
 }
 
+.lookup-panel .status:empty,
+.lookup-panel .error:empty {
+  display: none;
+}
+
 .lookup-panel button:focus-visible,
 .lookup-panel a:focus-visible {
   outline: 3px solid #075985;
