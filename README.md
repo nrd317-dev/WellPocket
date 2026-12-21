@@ -10,7 +10,7 @@ Repository: https://github.com/nrd317-dev/WellPocket
 
 1. Open [WellPocket patient launch](https://nrd317-dev.github.io/WellPocket/).
 2. Use the **SMART Health IT R4 sandbox**. The app is configured for **patient standalone** launch. There are no public configuration values to enter in the WellPocket launch page.
-3. Follow the sandbox prompts to select and sign in as a synthetic patient. To browse a larger set first, select **Patient Lookup** on the welcome screen, open the sandbox patient browser, and choose a synthetic patient.
+3. Follow the sandbox prompts to select and sign in as a synthetic patient. To browse a larger set first, select **Sign In** on the welcome screen, then open the sandbox patient browser and choose a synthetic patient.
 4. After the sandbox returns you to WellPocket, look for the patient's name and the sections **About Me**, **Patient Flags**, **Mobility Aids and Devices**, **Conditions and Allergies**, and **Active Prescriptions**. Sections start expanded and can be individually collapsed, or all at once using **Collapse All** / **Expand All**. Some sections may say that no active records are recorded or that data could not be loaded.
 5. To explore the app, open the header menu for **Print**, **PocketCard**, and **Settings**.
 6. Settings lets you turn on high contrast or zoom in/out.
