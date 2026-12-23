@@ -22,7 +22,7 @@ Repository: https://github.com/nrd317-dev/WellPocket
 
 ### Who it is for
 
-WellPocket is for patients who want to understand their recorded information and communicate accommodations to care teams. Caregivers and support people can help a patient review or share a PocketCard.
+WellPocket is for patients who want to understand their recorded information and communicate accommodations and health needs to various settings. Caregivers and support people can help a patient review or share a PocketCard.
 
 ### Problem addressed
 
