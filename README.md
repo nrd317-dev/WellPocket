@@ -10,7 +10,7 @@ Repository: https://github.com/nrd317-dev/WellPocket
 
 1. Open [WellPocket patient launch](https://nrd317-dev.github.io/WellPocket/).
 2. Press Sign In
-3. Note: This uses the **SMART Health IT R4 sandbox**. The app is configured for **patient standalone** launch. There are no public configuration values to enter in the WellPocket launch page. All patient data is synthetic. There is NO live patient data used.
+3. Note: This uses the **SMART Health IT R4 sandbox**: https://launch.smarthealthit.org/v/r4/sim/. The app is configured for **patient standalone** launch. There are no public configuration values to enter in the WellPocket launch page. All patient data is synthetic. There is NO live patient data used.
 4. Select "browse sandbox patients" to open the SMART Patient Browser and select any patient and the checkbox on the left side of the name, press OK.
 6. After the sandbox returns you to WellPocket, Select Approve to authorize the application and read patient information.
 7. On the Dashboard, look for the patient's name and the sections **About Me**, **Patient Flags**, **Mobility Aids and Devices**, **Detected Issues**, **Vision Prescriptions**, **Conditions and Allergies**, and **Active Prescriptions**. Sections start expanded if there is data, collapsed if there is no active data and can be individually collapsed, or all at once using **Collapse All** / **Expand All**. Some sections may say that no active records are recorded or that data could not be loaded.
