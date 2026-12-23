@@ -6,11 +6,13 @@ App: https://nrd317-dev.github.io/WellPocket/
 
 Repository: https://github.com/nrd317-dev/WellPocket
 
+Sandbox: SMART Health IT R4 Sandbox (launch.smarthealthit.org)
+
 ## Launch instructions
 
 1. Open [WellPocket patient launch](https://nrd317-dev.github.io/WellPocket/).
 2. Press Sign In
-3. Note: This uses the **SMART Health IT R4 sandbox**: https://launch.smarthealthit.org/v/r4/sim/. The app is configured for **patient standalone** launch. There are no public configuration values to enter in the WellPocket launch page. All patient data is synthetic. There is NO live patient data used.
+3. Note: This uses the **SMART Health IT R4 sandbox**. The app is configured for **patient standalone** launch. There are no public configuration values to enter in the WellPocket launch page. All patient data is synthetic. There is NO live patient data used.
 4. Select "browse sandbox patients" to open the SMART Patient Browser and select any patient and the checkbox on the left side of the name, press OK.
 6. After the sandbox returns you to WellPocket, Select Approve to authorize the application and read patient information.
 7. On the Dashboard, look for the patient's name and the sections **About Me**, **Patient Flags**, **Mobility Aids and Devices**, **Detected Issues**, **Vision Prescriptions**, **Conditions and Allergies**, and **Active Prescriptions**. Sections start expanded if there is data, collapsed if there is no active data and can be individually collapsed, or all at once using **Collapse All** / **Expand All**. Some sections may say that no active records are recorded or that data could not be loaded.
@@ -34,14 +36,6 @@ Patients may need to repeat accommodation requests across care settings. Their r
 - Collapse or expand sections, adjust text size, zoom and contrast in Settings, or print the view.
 - Create a PocketCard for a care setting, select accommodations from the record and add personal details.
 - View, edit, delete or share a PocketCard using its QR code. Someone scanning the code can open the shared card on a phone.
-
-### Demonstration
-
-1. Open the [patient launch page](https://nrd317-dev.github.io/WellPocket/launch.html) and follow the sandbox sign-in steps above using a synthetic patient.
-2. On the patient screen, review the sections and use **Collapse all** to shorten the view. Expand a section to see its details.
-3. Open **PocketCard** from the header menu and select **Create a PocketCard**.
-4. Follow the prompts to name the card, add details and select accommodations on the patient screen. Save the selection to the PocketCard.
-5. View the saved card and select **QR Code** to show the code for sharing. Use a synthetic card for the demonstration.
 
 ### Improvements beyond the starter
 
@@ -76,7 +70,9 @@ How WellPocket uses the responses
 | Component | Included in WellPocket | 
 | --- | --- |
 | **Launch Type** | The launch page starts the SMART Health IT R4 patient standalone workflow. The sandbox guides patient sign-in and returns the browser to the app, where the FHIR client loads the selected record. The FHIR server URL (iss) is supplied directly by the app's launch configuration/page, and the patient launch context is returned after the user signs in and picks a synthetic patient in the SMART Health IT R4 sandbox.|
-| **FHIR server base URL (iss)**| sandboxIss is https://launch.smarthealthit.org/v/r4/sim/. |
+| **FHIR server base URL (iss)**| sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/"
+  + btoa(JSON.stringify(launchOptions)).replace(/=+$/g, "").replace(/\+/g, "-").replace(/\//g, "_")
+  + "/fhir"; |
 | **Client ID** | The WellPocket application is identified as a public client to the authorization server. ID: my_web_app. Because it is a public client, the sandbox does not require a client secret. |
 | **Scopes** | "launch/patient openid fhirUser patient/Patient.read patient/AllergyIntolerance.read patient/Condition.read patient/MedicationRequest.read patient/DeviceUseStatement.read patient/Device.read patient/Flag.read". These scopes let the app populate About Me, Patient Flags, Mobility Aids and Devices, Conditions and Allergies, and Active Prescriptions. Granted scopes may differ from requested scopes if the user or authorization server denies or narrows them during consent, which is why the app distinguishes failed searches from empty results. |
 | **Redirect URI** | After authorization in the sandbox, the browser returns to index.html (the main patient screen and launch return page). This URL must exactly match the registered configuration so the authorization server does not redirect the authorization code to an untrusted destination. |
