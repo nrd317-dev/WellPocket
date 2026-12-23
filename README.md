@@ -70,9 +70,7 @@ How WellPocket uses the responses
 | Component | Included in WellPocket | 
 | --- | --- |
 | **Launch Type** | The launch page starts the SMART Health IT R4 patient standalone workflow. The sandbox guides patient sign-in and returns the browser to the app, where the FHIR client loads the selected record. The FHIR server URL (iss) is supplied directly by the app's launch configuration/page, and the patient launch context is returned after the user signs in and picks a synthetic patient in the SMART Health IT R4 sandbox.|
-| **FHIR server base URL (iss)**| sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/"
-  + btoa(JSON.stringify(launchOptions)).replace(/=+$/g, "").replace(/\+/g, "-").replace(/\//g, "_")
-  + "/fhir"; |
+| **FHIR server base URL (iss)**| sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/" + btoa(JSON.stringify(launchOptions)).replace(/=+$/g, "").replace(/\+/g, "-").replace(/\//g, "_") + "/fhir"; |
 | **Client ID** | The WellPocket application is identified as a public client to the authorization server. ID: my_web_app. Because it is a public client, the sandbox does not require a client secret. |
 | **Scopes** | "launch/patient openid fhirUser patient/Patient.read patient/AllergyIntolerance.read patient/Condition.read patient/MedicationRequest.read patient/DeviceUseStatement.read patient/Device.read patient/Flag.read". These scopes let the app populate About Me, Patient Flags, Mobility Aids and Devices, Conditions and Allergies, and Active Prescriptions. Granted scopes may differ from requested scopes if the user or authorization server denies or narrows them during consent, which is why the app distinguishes failed searches from empty results. |
 | **Redirect URI** | After authorization in the sandbox, the browser returns to index.html (the main patient screen and launch return page). This URL must exactly match the registered configuration so the authorization server does not redirect the authorization code to an untrusted destination. |
