@@ -17,6 +17,12 @@
   text-align: center;
 }
 
+.lookup-instructions {
+  margin: 0 0 1.25rem;
+  color: #466070;
+  text-align: center;
+}
+
 .lookup-links {
   display: flex;
   flex-direction: column;
